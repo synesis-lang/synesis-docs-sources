@@ -1,41 +1,98 @@
 ---
 title: "Synesis no Claude Desktop"
-subtitle: "A Skill para os primeiros passos: instalar e codificar suas fontes com a ajuda do Claude"
+subtitle: "Seu primeiro projeto Synesis, conduzido pelo Claude, das fontes brutas à análise conferida"
 number-sections: false
 ---
 
-Esta Skill ensina o Claude a conduzir um projeto Synesis com você. Ela instala as ferramentas, conversa sobre o seu estudo, escreve o template, roda a codificação, confere as citações, sorteia uma amostra para você conferir e mostra os resultados em páginas que abrem no seu computador.
+Se esta é a sua primeira página sobre o Synesis, você está no lugar certo. Aqui você vai entender o que é o Synesis, instalar a Skill e fazer o seu primeiro projeto com a ajuda do Claude, sem programar.
 
-A divisão de papéis é a mesma do resto do Synesis: **a IA propõe, o compilador confere, o pesquisador decide**. O Claude conduz a conversa e prepara os arquivos. As perguntas de pesquisa, as categorias e a aprovação do template continuam sendo suas.
+::: {.callout-note}
+## Versão 0.4.0 · em testes com pesquisadores
+A Skill foi testada de ponta a ponta com projetos de prova e está sendo usada pelos primeiros pesquisadores. Novidades desta versão: projetos grandes, conferência em equipe e resultados pelas ferramentas do Synesis. O seu retorno ajuda a melhorá-la (veja [Se algo der errado](#se-algo-der-errado)).
+:::
 
-A Skill tem um papel **didático e de conferência**: ela ensina a linguagem e o método e ajuda a revisar os dados. Ela não substitui o trabalho direto com as ferramentas do Synesis (o compilador, as exportações, a [extensão do VS Code](synesis_explorer_tutorial.qmd)); quando uma tarefa é pesada, o Claude mostra como fazê-la com elas.
+## O Synesis em um minuto {#o-synesis-em-um-minuto}
+
+O **Synesis** é uma linguagem para registrar análise qualitativa em arquivos de texto. Pense no que você faz ao estudar um material: marca trechos com marca-texto, escreve uma nota na margem e agrupa as ideias em conceitos. O Synesis guarda exatamente isso, de forma organizada:
+
+- as **fontes**: as suas entrevistas, documentos ou artigos;
+- os **itens**: cada trecho marcado, com a sua nota e os seus códigos;
+- a **ontologia**: os conceitos do estudo, cada um com a sua definição.
+
+Um programa, o **compilador**, lê esses arquivos e confere se estão coerentes: se cada código tem definição, se cada trecho citado existe de fato na fonte, se as regras que você definiu foram seguidas. O resultado pode virar planilha, grafo ou página de consulta.
+
+A **Skill** é um assistente que roda dentro do Claude Desktop. Ela faz com você a parte técnica: instala as ferramentas, prepara os arquivos, roda a codificação com um modelo de IA e mostra o resultado em páginas que abrem no seu navegador.
 
 {{< video https://www.youtube.com/embed/i19RR7xNXfA title="Synesis no Claude Desktop (vídeo de 2 min 28 s)" aspect-ratio="16x9" >}}
 
 <span class="text-muted small">O vídeo é o episódio E06 do [Curso Synesis 101](../explanation/curso_synesis_101.qmd#sec-m2-e06).</span>
 
-::: {.callout-note}
-## Situação
-A versão atual é a **0.4.0**: projetos grandes, conferência em equipe e resultados pelas ferramentas do Synesis. A Skill foi testada de ponta a ponta com projetos de prova e está em **fase de testes com pesquisadores**. O seu retorno ajuda a melhorá-la (veja [Se algo der errado](#se-algo-der-errado)).
+### Quem faz o quê
+
+A divisão de papéis é a mesma em todo o Synesis: **a IA propõe, o compilador confere, você decide**.
+
+| Quem | O que faz |
+|---|---|
+| **Você** | define as perguntas de pesquisa, aprova o template, confere as anotações e decide o que entra no projeto |
+| **O Claude** | conversa com você, prepara os arquivos, roda as ferramentas e explica o que elas dizem |
+| **O modelo de IA** (o *coder*) | lê cada fonte e propõe as anotações, seguindo as instruções do template |
+| **O compilador Synesis** | confere tudo: estrutura, conceitos e se cada citação está, palavra por palavra, na fonte |
+
+A Skill tem um papel **didático e de conferência**: ela ensina a linguagem e o método enquanto o trabalho acontece, e ajuda a revisar os dados. Ela não substitui as ferramentas do Synesis. Quando uma tarefa é pesada, o Claude mostra como fazê-la diretamente com elas.
+
+### O caminho
+
+```{mermaid}
+flowchart TD
+  A["Suas fontes<br/>(entrevistas, artigos)"] --> B["Template<br/>(o que extrair)"]
+  B --> C["Codificação<br/>(uma fonte por vez)"]
+  C --> D["Conferência<br/>(você julga uma amostra)"]
+  D --> E["Resultados"]
+  C -. "visão do projeto,<br/>o tempo todo" .-> F["Navegador"]
+```
+
+### As palavras que você vai ouvir
+
+| Palavra | O que é |
+|---|---|
+| **Projeto** (`.synp`) | o arquivo que reúne tudo e registra as suas perguntas de pesquisa |
+| **Template** (`.synt`) | o seu livro de códigos: os campos de cada anotação e as instruções para preenchê-los |
+| **Anotação** ou **item** | um trecho da fonte, copiado palavra por palavra, com a nota e os códigos |
+| **Código** | um rótulo curto para uma ideia do trecho, como `confianca_no_atendimento` |
+| **Cadeia** | uma relação entre dois conceitos que a fonte afirma, como `exame_fisico -> HABILITA -> confianca_no_atendimento` |
+| **Ontologia** (`.syno`) | a lista dos conceitos, cada um com a sua definição |
+
+Você não precisa decorar nada: a visão do projeto explica cada palavra quando você passa o mouse sobre ela.
+
+::: {.callout-tip}
+## Quer só experimentar antes?
+Use a nossa [pasta de exemplo](#testar-com-o-nosso-exemplo), com três entrevistas fictícias. Você vê tudo funcionando sem usar os seus dados.
 :::
 
-## O que você precisa
+## Antes de começar
 
-- **Claude Desktop** (Windows ou macOS), numa conta com acesso à aba **Code**.
-- **Uma pasta** no seu computador para o projeto, e as suas fontes. Não é preciso organizá-las antes: a Skill mostra onde colocá-las e em que formato (veja [Colocar as suas fontes](#colocar-as-suas-fontes)).
-- **Internet** na primeira vez, para instalar as ferramentas.
-- **Cerca de uma hora** para a primeira sessão.
+Você vai precisar de:
 
-Você **não** precisa instalar Python nem saber programar. O VS Code é opcional.
+- **Claude Desktop** (Windows ou macOS), numa conta com acesso à aba **Code**;
+- **uma pasta** no seu computador para o projeto, e as suas fontes. Não é preciso organizá-las antes;
+- **internet** na primeira vez, para instalar as ferramentas;
+- **cerca de uma hora** para a primeira sessão.
+
+Você **não** precisa instalar Python, saber programar nem usar o VS Code.
 
 ::: {.callout-important}
 ## Só na aba Code
 A Skill precisa de um terminal e do seu disco. Ela funciona na aba **Code** do Claude Desktop (uma sessão local), e **não** no chat do claude.ai nem no Cowork.
 :::
 
-## 1. Instalar a Skill (uma vez)
+::: {.callout-warning}
+## Seus dados
+Tudo o que o Claude lê vai para a Anthropic. Se as suas fontes têm dados sigilosos, leia [Sigilo dos dados](#sigilo-dos-dados) antes da primeira sessão. O Claude pergunta sobre isso antes de abrir qualquer arquivo.
+:::
 
-1. Baixe o arquivo da Skill: [synesis-skill.zip](../../downloads/synesis-skill.zip).
+## Passo 1. Instalar a Skill (uma vez)
+
+1. Baixe o arquivo da Skill: [synesis-skill.zip](../../downloads/synesis-skill.zip) (versão 0.4.0).
 2. No Claude Desktop, abra **Customize → Plugins** e use **Add** para enviar o arquivo.
 3. O Desktop avisa para instalar apenas plugins em que você confia. Este é o plugin do projeto Synesis.
 
@@ -46,48 +103,29 @@ Se a sua organização não permite enviar plugins, peça ao administrador.
 Remova o plugin Synesis em **Customize → Plugins** e envie o arquivo novo. Os seus projetos não mudam.
 :::
 
-## 2. Abrir a primeira sessão
+## Passo 2. Abrir a primeira sessão
 
 1. Abra a aba **Code** e escolha a **pasta do projeto**.
-2. Escolha o modo de permissão **Manual**. O Claude passa a pedir a sua aprovação antes de cada comando, e você vê o que será instalado.
-3. Digite `/synesis` e descreva o que quer fazer. Por exemplo:
+2. Escolha o modo de permissão **Manual**. Assim o Claude pede a sua aprovação antes de cada comando, e você vê o que vai acontecer.
+3. Digite `/synesis` e descreva, com as suas palavras, o que quer fazer. Por exemplo:
 
    > `/synesis` Quero codificar minhas três entrevistas sobre telemedicina com o Synesis. As transcrições estão na pasta `fontes`.
 
-Se quiser só experimentar, use a [pasta de exemplo](#testar-com-o-nosso-exemplo).
+O Claude então pergunta sobre o sigilo dos seus dados e instala as ferramentas do Synesis (só na primeira vez em cada computador). Ele conversa na língua em que você escreve.
 
-## 3. O que o Claude faz
+## Passo 3. Entregar as suas fontes {#colocar-as-suas-fontes}
 
-Em ordem:
-
-1. **Pergunta sobre sigilo** antes de abrir qualquer arquivo (veja [Sigilo dos dados](#sigilo-dos-dados)).
-2. **Instala as ferramentas** do Synesis e mostra um relatório. Isso acontece uma vez por computador.
-3. **Recebe as suas fontes:** cria uma pasta, diz o que é cada arquivo e recomenda um formato. Você decide.
-4. **Conversa sobre o estudo:** as suas perguntas de pesquisa, o que extrair das fontes, se você quer categorias livres ou fechadas, relações de causa ou escalas.
-5. **Escreve o template** (a descrição do que será codificado) e mostra um exemplo. **Você aprova o template.**
-6. **Codifica cada fonte**, uma por vez, e monta a ontologia dos conceitos.
-7. **Valida e confere as citações no texto original.**
-8. **Sorteia uma amostra das anotações para você conferir** (veja [Conferir uma amostra](#conferir-uma-amostra)) e mostra os [resultados](#ver-os-resultados).
-
-Quando você volta a um projeto que já existe, o Claude primeiro mede o tamanho dele, em um segundo e sem ler os seus arquivos, e oferece uma lista numerada do que dá para fazer: conhecer o projeto, ler mais a fundo, conferir uma amostra, ver os resultados, descobrir o que o projeto pode responder, resolver problemas, continuar, exportar.
-
-Durante todo o trabalho, você acompanha o projeto numa página que abre no navegador: a [visão do projeto](#visao-do-projeto).
-
-No fim, o Claude resume o resultado: erros e avisos do compilador, quantas citações foram encontradas nas fontes, quantos conceitos a ontologia tem, e uma lista de **pontos que valem a sua conferência**.
-
-## Colocar as suas fontes {#colocar-as-suas-fontes}
-
-Na primeira sessão, o Claude cria a pasta `entrada/` e abre a página **Suas fontes**. Copie os arquivos para lá, do jeito que estão, e avise o Claude.
+O Claude cria a pasta `entrada/` e abre a página **Suas fontes**. Copie os arquivos para lá, do jeito que estão, e avise o Claude.
 
 ![A página Suas fontes](../../images/skill_suas_fontes.png){fig-alt="Página Suas fontes da Skill do Synesis, com os passos e o inventário da pasta de entrada"}
 
-Um programa examina os arquivos **no seu computador** e diz o que fazer com cada um. Os originais nunca são alterados.
+Um programa examina os arquivos **no seu computador** e diz o que dá para fazer com cada um. Os originais nunca são alterados. Você decide como cada tipo será usado.
 
 | O que você tem | Formato | O que é codificado |
 |---|---|---|
-| artigos, numa revisão de literatura | `.bib` com resumos (Zotero, Mendeley, Scopus, Web of Science) | só o resumo de cada referência |
+| artigos, numa revisão de literatura | `.bib` com resumos (exportado do Zotero, Mendeley, Scopus, Web of Science) | só o resumo de cada referência |
 | entrevistas, diários de campo, documentos, artigos completos | `.txt`, `.md` ou `.docx` | o texto inteiro |
-| formulários, respostas abertas, posts, notícias, currículos | `.toml`, um registro por arquivo | as seções que o template indica |
+| formulários, respostas abertas, posts, notícias, currículos | `.toml`, um registro por arquivo | as partes que o template indicar |
 
 ::: {.callout-important}
 ## PDF
@@ -99,45 +137,102 @@ Converta os PDFs em `.txt` (UTF-8) antes de colocá-los na pasta. A página most
 Antes de copiar entrevistas, retire nomes e outros dados que identifiquem pessoas, no texto **e nos nomes dos arquivos**. Se preferir, peça ao Claude chaves neutras (`ent01`, `ent02`…).
 :::
 
-## Acompanhar o trabalho: a visão do projeto {#visao-do-projeto}
+## Passo 4. Desenhar o estudo com o Claude
 
-A Skill mantém a página `view/index.html`, que abre com dois cliques, sem internet. Ela é só de leitura e se atualiza a cada etapa. [Abra a visão do projeto de exemplo](../../downloads/exemplo-telemedicina/resultado/view/index.html).
+Antes de codificar qualquer coisa, o Claude conversa com você sobre o estudo:
 
-![O Resumo da visão do projeto](../../images/skill_visao_projeto.png){fig-alt="Resumo da visão do projeto, com questões de pesquisa, números do corpus e matriz de conceitos por fonte"}
+- quais são as suas **perguntas de pesquisa**;
+- o que você quer **extrair** de cada fonte;
+- se as categorias são **livres** (surgem dos dados) ou **fechadas** (uma lista que você já tem);
+- se interessam **relações** entre conceitos (o que causa, o que dificulta) ou **escalas** (intensidade, frequência).
 
-- **Resumo:** as questões de pesquisa, o tamanho do corpus, o que precisa de atenção e a matriz de conceitos por fonte. Clique numa célula para ler os trechos.
-- **Por onde começar:** os próximos passos do seu projeto.
-- **Os arquivos:** cada bloco é um cartão, com a sua origem e os seus problemas em linguagem simples. Passe o mouse sobre as palavras em azul para entender a linguagem.
-- **Pedir ao Claude:** copia um pedido pronto sobre aquele bloco, para você colar na conversa. O Claude explica e propõe, e espera a sua aprovação.
-- **Possibilidades:** parte do que você quer investigar (comparar, conectar, organizar, sustentar uma interpretação) e mostra o recurso do Synesis que faz isso.
+Com isso, ele escreve o **template** e mostra um exemplo de anotação. **Você aprova o template** antes de seguir. É nele que está o seu método: cada campo traz instruções claras, com exemplos do que é certo e do que é errado.
 
-A página fala a língua do seu projeto: português, inglês, espanhol, francês, alemão, italiano ou chinês.
+## Passo 5. Codificar as fontes
 
-### Projetos grandes
+O Claude codifica **uma fonte por vez**. Para cada uma, o modelo de IA lê o texto e propõe as anotações seguindo o template; o compilador confere o resultado; e o Claude só segue para a próxima depois que a anterior foi aceita. No fim, ele monta a ontologia: a definição de cada conceito usado.
 
-Um projeto com milhares de anotações não cabe numa página que o navegador abra depressa. A visão trabalha então em *amplitude e profundidade*, como em Big Qual (Weller et al., 2023): os números, a matriz (por grupo: as pastas das anotações ou uma categoria das fontes) e os problemas valem sempre para o projeto inteiro, mas os cartões mostrados são uma seleção.
+Há dois modos de codificar, e o Claude explica os dois antes de começar (veja [Custos](#custos)).
 
-| Visão | O que mostra |
-|---|---|
-| **Panorâmica** (padrão nos projetos grandes) | o template completo, uma fonte de cada um dos maiores grupos (no máximo oito), os conceitos mais usados e alguns raros |
-| **Por amostragem** | cerca de 30 fontes sorteadas em todos os grupos, proporcionalmente ao tamanho |
-| **Completa** | tudo, ou um grupo, uma fonte ou um conceito lido por inteiro |
+### Por dentro: como ficam os seus arquivos
 
-Um aviso no alto da página diz o que ela mostra e tem botões para pedir mais ao Claude, com o tempo que a visão completa leva. Blocos com problema aparecem mesmo fora da seleção (até 40). No maior projeto de teste (958 fontes, 3.943 anotações), a página caiu de 47 MB para 2,3 MB.
-
-## O que a Skill gera
-
-Os exemplos abaixo vêm de uma sessão real com as três entrevistas fictícias da [pasta de exemplo](#testar-com-o-nosso-exemplo). São arquivos de texto comuns do Synesis; você pode abri-los em qualquer editor.
+Os exemplos abaixo vêm de uma sessão real com as entrevistas fictícias da [pasta de exemplo](#testar-com-o-nosso-exemplo). São arquivos de texto comuns: você pode abri-los em qualquer editor. As palavras em MAIÚSCULAS são da linguagem e ficam sempre em inglês; o resto é o seu projeto, na sua língua.
 
 ::: {.grid}
 ::: {.g-col-12}
 ::: {.card .h-100}
 ::: {.card-header}
-**Projeto (`telemedicina.synp`)**
+**Uma anotação (`anotacoes/`)**
 :::
 ::: {.card-body}
-O projeto reúne os arquivos e registra as perguntas de pesquisa.
+Primeiro a fonte é descrita (`SOURCE`); depois vem cada trecho marcado (`ITEM`).
 
+```synesis
+SOURCE @entrevista_dona_maria
+    descricao: Entrevista fictícia com agricultora de 62 anos, moradora de comunidade rural, sobre o uso de consulta por vídeo.
+END SOURCE
+
+ITEM @entrevista_dona_maria
+    trecho: O doutor não me tocou, não olhou a minha perna de perto. Para mim, médico bom é aquele que põe a mão na gente. Se não pode examinar, eu fico achando que ele não viu direito.
+    nota: A fonte afirma que a ausência de toque e exame físico gera desconfiança sobre a qualidade do atendimento; sugere barreira de natureza cultural e de confiança, distinta da técnica.
+    codigos: exame_fisico, confianca_no_atendimento
+    cadeia: exame_fisico -> HABILITA -> confianca_no_atendimento
+END ITEM
+```
+
+**Como ler:** `trecho` é a fala copiada palavra por palavra (o compilador confere se ela está mesmo na entrevista); `nota` é a interpretação; `codigos` são os conceitos presentes; `cadeia` registra uma relação que a própria fonte afirma: o exame físico favorece a confiança.
+:::
+:::
+:::
+::: {.g-col-12}
+::: {.card .h-100 .hang-12}
+::: {.card-header}
+**O template (`template.synt`)**
+:::
+::: {.card-body}
+Cada campo da anotação é definido aqui, com instruções (`GUIDELINES`) para o modelo. Os exemplos são de outro tema, para o modelo não copiar das suas fontes.
+
+```synesis
+FIELD trecho TYPE QUOTATION
+    SCOPE ITEM
+    DESCRIPTION Trecho copiado literalmente da fala do entrevistado
+    GUIDELINES
+        Copie de uma a três frases contínuas, exatamente como aparecem na fonte.
+        Copie apenas falas do entrevistado, nunca as perguntas do entrevistador.
+        Não corrija, não resuma, não junte frases distantes.
+        Correto: "Depois que pintaram a faixa, comecei a ir de bicicleta todo dia."
+        Errado: "A moradora passou a usar a bicicleta diariamente após a faixa."
+    END GUIDELINES
+END FIELD
+```
+
+**Como ler:** o campo `trecho` é do tipo `QUOTATION` (citação literal), pertence a cada `ITEM`, e as instruções dizem ao modelo exatamente o que copiar, com um exemplo certo e um errado.
+:::
+:::
+:::
+::: {.g-col-12}
+::: {.card .h-100}
+::: {.card-header}
+**Um conceito da ontologia (`ontologia/`)**
+:::
+::: {.card-body}
+```synesis
+ONTOLOGY exame_fisico
+    definicao: Avaliação clínica direta do corpo do paciente por meio de toque, inspeção e palpação durante o atendimento, percebida pelos entrevistados como sinal de que o médico examinou de fato. Aplica-se quando a fonte menciona a presença, a ausência ou a necessidade desse contato físico no atendimento; não se aplica a conversa ou observação apenas por vídeo sem referência ao exame.
+    grupo: pratica_clinica
+END ONTOLOGY
+```
+
+**Como ler:** cada código usado nas anotações ganha uma definição com critério de aplicação (quando usar e quando não usar) e um grupo temático.
+:::
+:::
+:::
+::: {.g-col-12}
+::: {.card .h-100}
+::: {.card-header}
+**O projeto (`telemedicina.synp`)**
+:::
+::: {.card-body}
 ```synesis
 PROJECT telemedicina_rural
 TEMPLATE "template.synt"
@@ -153,137 +248,113 @@ END QUESTIONS
 ...
 END PROJECT
 ```
-:::
-:::
-:::
-::: {.g-col-12}
-::: {.card .h-100 .hang-12}
-::: {.card-header}
-**Template (`template.synt`)**
-:::
-::: {.card-body}
-Cada campo tem instruções (GUIDELINES) com exemplos de outro tema, para o modelo não copiar das suas fontes.
 
-```synesis
-FIELD trecho TYPE QUOTATION
-    SCOPE ITEM
-    DESCRIPTION Trecho copiado literalmente da fala do entrevistado
-    GUIDELINES
-        Copie de uma a três frases contínuas, exatamente como aparecem na fonte.
-        Copie apenas falas do entrevistado, nunca as perguntas do entrevistador.
-        Não corrija, não resuma, não junte frases distantes.
-        Correto: "Depois que pintaram a faixa, comecei a ir de bicicleta todo dia."
-        Errado: "A moradora passou a usar a bicicleta diariamente após a faixa."
-    END GUIDELINES
-END FIELD
-```
-:::
-:::
-:::
-::: {.g-col-12}
-::: {.card .h-100}
-::: {.card-header}
-**Anotações (`anotacoes/`)**
-:::
-::: {.card-body}
-Cada trecho vira um ITEM: a citação literal, a nota, os códigos e, quando a fonte afirma, uma cadeia.
-
-```synesis
-SOURCE @entrevista_dona_maria
-    descricao: Entrevista fictícia com agricultora de 62 anos, moradora de comunidade rural, sobre o uso de consulta por vídeo.
-END SOURCE
-
-ITEM @entrevista_dona_maria
-    trecho: O doutor não me tocou, não olhou a minha perna de perto. Para mim, médico bom é aquele que põe a mão na gente. Se não pode examinar, eu fico achando que ele não viu direito.
-    nota: A fonte afirma que a ausência de toque e exame físico gera desconfiança sobre a qualidade do atendimento; sugere barreira de natureza cultural e de confiança, distinta da técnica.
-    codigos: exame_fisico, confianca_no_atendimento
-    cadeia: exame_fisico -> HABILITA -> confianca_no_atendimento
-END ITEM
-```
-:::
-:::
-:::
-::: {.g-col-12}
-::: {.card .h-100}
-::: {.card-header}
-**Ontologia (`ontologia/`)**
-:::
-::: {.card-body}
-Cada conceito ganha uma definição com critério de aplicação e um tema.
-
-```synesis
-ONTOLOGY exame_fisico
-    definicao: Avaliação clínica direta do corpo do paciente por meio de toque, inspeção e palpação durante o atendimento, percebida pelos entrevistados como sinal de que o médico examinou de fato. Aplica-se quando a fonte menciona a presença, a ausência ou a necessidade desse contato físico no atendimento; não se aplica a conversa ou observação apenas por vídeo sem referência ao exame.
-    grupo: pratica_clinica
-END ONTOLOGY
-```
+**Como ler:** o projeto aponta para o template, as referências, as anotações e a ontologia, e registra as perguntas de pesquisa.
 :::
 :::
 :::
 :::
 
-## 4. Conferir uma amostra {#conferir-uma-amostra}
+## Passo 6. Acompanhar na visão do projeto {#visao-do-projeto}
 
-O Claude sorteia uma amostra das anotações (30 por padrão, espalhadas pelos grupos do projeto) e monta a página de **conferência** em `review/index.html`. [Abra a conferência de exemplo](../../downloads/exemplo-telemedicina/resultado/review/index.html).
+Durante todo o trabalho, a Skill mantém uma página que abre com dois cliques, sem internet: `view/index.html`. Ela é só de leitura e se atualiza a cada etapa. É o jeito mais fácil de ler o que o Synesis escreveu. [Abra a visão do projeto de exemplo](../../downloads/exemplo-telemedicina/resultado/view/index.html).
+
+![O Resumo da visão do projeto](../../images/skill_visao_projeto.png){fig-alt="Resumo da visão do projeto, com questões de pesquisa, números do corpus e matriz de conceitos por fonte"}
+
+- **Resumo:** as perguntas de pesquisa, o tamanho do corpus, o que precisa de atenção e a matriz de conceitos por fonte. Clique numa célula para ler os trechos.
+- **Por onde começar:** os próximos passos do seu projeto.
+- **Os arquivos:** cada bloco aparece como um cartão, com a sua origem e os seus problemas explicados em linguagem simples. Passe o mouse sobre as palavras em azul para entender a linguagem.
+- **Pedir ao Claude:** copia um pedido pronto sobre aquele bloco, para você colar na conversa. O Claude explica e propõe, e espera a sua aprovação.
+- **Possibilidades:** parte do que você quer investigar (comparar, conectar, organizar, sustentar uma interpretação) e mostra o recurso do Synesis que faz isso.
+
+A página fala a língua do seu projeto: português, inglês, espanhol, francês, alemão, italiano ou chinês.
+
+## Passo 7. Conferir uma amostra {#conferir-uma-amostra}
+
+O modelo de IA erra, e é você quem decide se o resultado serve. Por isso o Claude sorteia uma amostra das anotações (30 por padrão, espalhadas pelo projeto) e monta a página de **conferência**: `review/index.html`. [Abra a conferência de exemplo](../../downloads/exemplo-telemedicina/resultado/review/index.html).
 
 ![A página de conferência](../../images/skill_conferencia.png){fig-alt="Página de conferência da Skill do Synesis: uma anotação com o trecho na fonte, os códigos e os botões Aprovada, Reprovada e Dúvida"}
 
 1. Escreva seu nome ou iniciais.
-2. Leia o trecho (o computador já conferiu que ele está na fonte; abra *O trecho na fonte* para ler em volta) e o que foi codificado.
-3. Escolha **Aprovada**, **Reprovada** ou **Dúvida** (teclas 1, 2, 3). Ao reprovar ou ficar em dúvida, escolha um motivo e, se quiser, escreva uma nota ou **proponha uma correção**: o bloco como você acha que deveria ficar.
-4. Clique em **Exportar para o coordenador**. Sai um arquivo `.md` com as suas respostas, as suas correções e instruções para a IA que vai lê-lo.
+2. Leia o trecho e o que foi codificado. O computador já conferiu que o trecho está na fonte; abra *O trecho na fonte* para ler o que vem antes e depois.
+3. Escolha **Aprovada**, **Reprovada** ou **Dúvida** (teclas 1, 2, 3). Ao reprovar ou ficar em dúvida, escolha o motivo e, se quiser, escreva uma nota ou **proponha uma correção**: o bloco como você acha que deveria ficar.
+4. Clique em **Exportar para o coordenador**. Sai um arquivo `.md` com as suas respostas e correções; entregue-o ao Claude na conversa.
 
-A amostra fica fixa no sorteio: você julga as anotações como estavam naquele momento. A página não mostra qual modelo produziu cada anotação, para não influenciar você, e mostra a reprovação **observada na amostra**; como a amostra dá mais peso aos grupos pequenos, o Claude informa à parte uma estimativa para o projeto inteiro.
+A amostra fica fixa no sorteio: você julga as anotações como estavam naquele momento. A página não mostra qual modelo produziu cada anotação, para não influenciar o seu julgamento. Ela mostra a reprovação **observada na amostra**; como a amostra dá mais peso aos grupos pequenos, o Claude informa à parte uma estimativa para o projeto inteiro.
+
+**Quando algo está errado**, o Claude não sai corrigindo à mão. Primeiro ele classifica o problema com você: uma instrução ambígua no template (que pede um template melhor e uma nova codificação), uma falha pontual do modelo, um texto-fonte mal convertido ou uma diferença legítima de interpretação.
 
 ::: {.callout-tip}
 ## Em equipe
 O coordenador envia a página de conferência a cada pesquisador (ela traz trechos das fontes: envie só a quem pode lê-los). Cada um julga no seu computador, com o seu nome, e envia o arquivo exportado ao coordenador, que entrega todos ao Claude. O Claude informa o quanto vocês concordam (kappa de Cohen, alfa de Krippendorff) e põe lado a lado as correções propostas. Uma correção só entra no projeto quando o coordenador aprova.
 :::
 
-## 5. Ver os resultados {#ver-os-resultados}
+## Passo 8. Ver os resultados {#ver-os-resultados}
 
-A página de resultados fica em `dashboard/dashboard.html`. Ela abre com dois cliques, sem internet e sem servidor.
+A página de resultados fica em `dashboard/dashboard.html` e também abre com dois cliques. [Abra os resultados de exemplo](../../downloads/exemplo-telemedicina/resultado/dashboard/dashboard.html).
 
 | Aba | O que mostra |
 |---|---|
-| **Fontes** | cada trecho codificado, com a citação, a nota e os códigos. A citação aparece como *encontrada*, *não encontrada* ou *não verificável* no texto original |
+| **Fontes** | cada trecho codificado, com a citação, a nota e os códigos; a citação aparece como *encontrada*, *não encontrada* ou *não verificável* no texto original |
 | **Códigos** | cada código, com a definição e todas as evidências |
 | **Relações** e **Questões** | as relações entre conceitos e onde estão as evidências de cada pergunta de pesquisa |
 | **Conferência** | o resultado de cada conferência: aprovadas, reprovadas, dúvidas, motivos, correções propostas, concordância |
 | **Qualidade** | o que ainda precisa de atenção |
 | **Método** | o template completo e como o resultado foi produzido |
 
-::: {.callout-note}
-## Projetos grandes
-Num projeto grande, o Claude não monta esta página: ela demoraria para ser feita e pesaria para abrir. Ele mostra como ler os resultados com as ferramentas do Synesis, o que também ensina a usá-las:
+No fim, o Claude resume tudo: erros e avisos do compilador, quantas citações foram encontradas nas fontes, quantos conceitos a ontologia tem e o que vale a sua atenção.
+
+## Quando você volta ao projeto
+
+Num outro dia, abra a mesma pasta na aba **Code** e digite `/synesis`. O Claude mede o tamanho do projeto, em um segundo e sem ler os seus arquivos, e oferece uma lista numerada do que dá para fazer:
+
+1. conhecer o projeto;
+2. ler mais a fundo;
+3. conferir uma amostra das anotações;
+4. ver os resultados;
+5. descobrir o que o projeto pode responder;
+6. resolver problemas;
+7. continuar (novas fontes, codificar, ontologia);
+8. exportar.
+
+Você escolhe uma ou mais opções.
+
+### Projetos grandes
+
+Um projeto com milhares de anotações não cabe numa página que o navegador abra depressa. A visão do projeto passa a trabalhar em *amplitude e profundidade*, como em Big Qual (Weller et al., 2023): os números, a matriz (por grupo: as pastas das anotações ou uma categoria das fontes) e os problemas valem sempre para o projeto inteiro, mas os cartões mostrados são uma seleção.
+
+| Visão | O que mostra |
+|---|---|
+| **Panorâmica** (padrão nos projetos grandes) | o template completo, uma fonte de cada um dos maiores grupos (no máximo oito), os conceitos mais usados e alguns raros |
+| **Por amostragem** | cerca de 30 fontes sorteadas em todos os grupos, proporcionalmente ao tamanho |
+| **Completa** | tudo, ou um grupo, uma fonte ou um conceito lido por inteiro |
+
+Um aviso no alto da página diz o que ela mostra e tem botões para pedir mais ao Claude. Blocos com problema aparecem mesmo fora da seleção (até 40). No maior projeto de teste (958 fontes, 3.943 anotações), a página caiu de 47 MB para 2,3 MB.
+
+Num projeto grande, o Claude também não monta a página de resultados: ela demoraria para ser feita e pesaria para abrir. Ele mostra como ler os resultados com as ferramentas do Synesis, o que também ensina a usá-las:
 
 ```bash
 synesis compile projeto.synp --xls resultados.xlsx   # uma planilha, em segundos (também --csv ou --json)
 synesis export projeto.synp                         # as exportações que o projeto declara
 ```
 
-Ou use a [extensão do Synesis para o VS Code](synesis_explorer_tutorial.qmd). A visão do projeto e a conferência funcionam em qualquer tamanho.
-:::
-
-Quando algo estiver errado, o Claude não corrige o trecho à mão. Ele classifica o problema com você antes de agir: instrução ambígua no template, falha pontual, texto-fonte mal convertido ou divergência legítima de interpretação.
+Ou use a [extensão do Synesis para o VS Code](synesis_explorer_tutorial.qmd).
 
 ## Testar com o nosso exemplo {#testar-com-o-nosso-exemplo}
 
 Quer ver a Skill funcionando sem usar as suas fontes? Baixe a [pasta de exemplo](../../downloads/exemplo-telemedicina.zip). Ela traz:
 
-- **`fontes/`**: três entrevistas fictícias sobre telemedicina em comunidades rurais, prontas para a Skill codificar. Copie a pasta para um lugar novo, abra-a na aba **Code** e digite:
+- **`fontes/`**: três entrevistas fictícias sobre telemedicina em comunidades rurais. Copie a pasta para um lugar novo, abra-a na aba **Code** e digite:
 
   > `/synesis` Quero codificar minhas três entrevistas sobre telemedicina. As transcrições estão em fontes.
 
-- **`resultado/`**: o que a Skill gerou numa sessão real com essas entrevistas, para você comparar com o seu: projeto, template, anotações, ontologia e as três páginas. Para vê-las agora: a [visão do projeto](../../downloads/exemplo-telemedicina/resultado/view/index.html), a [conferência](../../downloads/exemplo-telemedicina/resultado/review/index.html) e os [resultados](../../downloads/exemplo-telemedicina/resultado/dashboard/dashboard.html).
+- **`resultado/`**: o que a Skill gerou numa sessão real com essas entrevistas, para você comparar com o seu. Veja agora: a [visão do projeto](../../downloads/exemplo-telemedicina/resultado/view/index.html), a [conferência](../../downloads/exemplo-telemedicina/resultado/review/index.html) e os [resultados](../../downloads/exemplo-telemedicina/resultado/dashboard/dashboard.html).
 
 ::: {.callout-note}
 A codificação é feita por um modelo de IA. O seu resultado será parecido com o de `resultado/`, não idêntico: compare a estrutura e os critérios, não cada palavra.
 :::
 
-## Custos
-
-Há dois modos de codificação, e o Claude explica os dois antes de começar:
+## Custos {#custos}
 
 | Modo | Quem codifica | Custo |
 |---|---|---|
@@ -297,11 +368,13 @@ Nunca digite uma chave de API no chat. O Claude cria um arquivo `.env` na pasta 
 
 ## Sigilo dos dados {#sigilo-dos-dados}
 
-Tudo o que o Claude lê sai do seu computador e vai para a Anthropic (e, no modo API, para o provedor escolhido). Por isso o Claude pergunta antes de abrir as fontes e propõe uma modalidade:
+Tudo o que o Claude lê sai do seu computador e vai para a Anthropic (e, no modo API, para o provedor escolhido). Por isso o Claude pergunta antes de abrir as fontes e propõe uma de três modalidades:
 
-- **A. Nuvem:** o Claude lê as fontes. Use quando não houver dados sigilosos.
-- **B. Exposição reduzida:** o Claude trabalha só com o método e com exemplos inventados; a codificação roda num modelo local (Ollama). Não é um processamento inteiramente local.
-- **C. Local:** o Claude não participa. Para dados sob sigilo legal ou ético estrito, use o Synesis no VS Code com um modelo local.
+| Modalidade | Quando usar | Como funciona |
+|---|---|---|
+| **A. Nuvem** | não há dados sigilosos | o Claude lê as fontes |
+| **B. Exposição reduzida** | há dados sensíveis, mas o método pode ser discutido | o Claude trabalha só com o método e com exemplos inventados; a codificação roda num modelo no seu computador (Ollama). Não é um processamento inteiramente local |
+| **C. Local** | sigilo legal ou ético estrito | o Claude não participa; use o Synesis no [VS Code](synesis_explorer_tutorial.qmd) com um modelo local |
 
 ## O que fica na pasta do projeto
 
@@ -309,14 +382,24 @@ Tudo o que o Claude lê sai do seu computador e vai para a Anthropic (e, no modo
 |---|---|
 | `*.synp` | o projeto |
 | `template.synt` | o método |
-| `*.bib` | as fontes bibliográficas |
+| `*.bib` | as referências bibliográficas |
 | `entrada/` | os seus arquivos originais; não a compartilhe se houver dados pessoais |
 | `fontes/` | os textos preparados |
 | `anotacoes/`, `ontologia/` | o resultado da codificação |
 | `runs/` | o registro de cada execução: o que foi pedido ao modelo, o que ele respondeu e as decisões que você tomou |
-| `view/`, `review/`, `dashboard/`, `saida/` | arquivos gerados, que podem ser refeitos a qualquer momento (as respostas da conferência ficam em `runs/` depois de importadas) |
+| `view/`, `review/`, `dashboard/`, `saida/` | páginas e arquivos gerados, que podem ser refeitos a qualquer momento |
 
-Guarde a pasta inteira; ao compartilhar, deixe de fora o `.env` e a `entrada/`. Com ela, qualquer pessoa reconstrói os seus resultados e as suas páginas. Os arquivos são os mesmos do Synesis: você pode abri-los no [VS Code](synesis_explorer_tutorial.qmd) quando quiser.
+Guarde a pasta inteira; ao compartilhar, deixe de fora o `.env` e a `entrada/`. Com ela, qualquer pessoa reconstrói os seus resultados. Rodar a codificação de novo dá um resultado *parecido* (o modelo não é determinístico); o registro em `runs/` permite reconstruir *exatamente* estes resultados.
+
+## Perguntas frequentes
+
+**Preciso saber programar?** Não. O Claude roda os comandos e explica o que eles fazem. Com o modo Manual, você aprova cada um.
+
+**O Claude decide por mim?** Não. Ele propõe e explica; as perguntas de pesquisa, o template, as conferências e as correções são decisões suas.
+
+**Posso trabalhar em português?** Sim. O Claude conversa na sua língua e escreve o seu projeto nela. Só as palavras da linguagem (`ITEM`, `FIELD`…) ficam em inglês.
+
+**E se eu quiser fazer tudo à mão depois?** Os arquivos são do Synesis, não da Skill. Você pode continuar no [VS Code](synesis_explorer_tutorial.qmd) ou na linha de comando quando quiser.
 
 ## Se algo der errado {#se-algo-der-errado}
 
@@ -327,6 +410,9 @@ Guarde a pasta inteira; ao compartilhar, deixe de fora o `.env` e a `entrada/`. 
 
 ## Próximos passos
 
-- [Getting Started](getting-started.qmd): o primeiro projeto à mão, sem a Skill.
-- [Curso Synesis 101](../explanation/curso_synesis_101.qmd): vídeos curtos sobre a linguagem.
-- [Codificação com IA (synesis-coder)](../howto/synesis_coder.qmd): o que a Skill usa para codificar.
+Depois do primeiro projeto, escolha por onde aprofundar:
+
+- **Entender a linguagem:** o [Curso Synesis 101](../explanation/curso_synesis_101.qmd) (vídeos curtos) e o [Guia para Pesquisadores](guia_pesquisadores.qmd).
+- **Fazer à mão:** o [Getting Started](getting-started.qmd) monta o primeiro projeto sem a Skill.
+- **Trabalhar no VS Code:** o [Tutorial Synesis Explorer](synesis_explorer_tutorial.qmd).
+- **Saber como a IA codifica:** [Codificação com IA (synesis-coder)](../howto/synesis_coder.qmd).
