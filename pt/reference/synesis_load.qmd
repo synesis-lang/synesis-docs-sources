@@ -342,6 +342,12 @@ print(result.get_diagnostics(verbose=False))  # uma linha por problema
 | `to_alpaca_pairs()` | pares `instruction`/`input`/`output` |
 | `to_okf_files(generated_at=None)` | `{caminho: conteúdo}` de um bundle OKF |
 
+Todos os métodos de exportação exigem compilação bem-sucedida: com `success`
+igual a `False` (qualquer erro, inclusive de template), os métodos `to_*`
+devolvem resultado vazio e `to_dataframe()` levanta `ValueError`. Confira antes
+`result.has_errors()` e `result.get_diagnostics()`. `linked_project` continua
+disponível para editores mesmo com erros.
+
 ### `to_json_dict()`
 
 ```python
@@ -459,21 +465,21 @@ pd.set_option("display.max_colwidth", 100)
 ### Célula 2: Ler os arquivos do projeto
 
 ```python
-from pathlib import Path
+files = synesis.read_project("meu_projeto/project.synp")
+print(files.get_diagnostics())   # INCLUDEs ausentes ou ilegíveis, se houver
 
-base = Path("meu_projeto")
-read = lambda p: p.read_text(encoding="utf-8")
-
-result = synesis.load(
-    project_content=read(base / "project.synp"),
-    template_content=read(base / "template.synt"),
-    annotation_contents={p.name: read(p) for p in base.glob("*.syn")},
-    ontology_contents={p.name: read(p) for p in base.glob("*.syno")},
-    bibliography_content=read(base / "references.bib"),
-)
-
+result = files.load()            # mesmas regras de `synesis compile`
 print(f"Sucesso: {result.success}")
 ```
+
+`synesis.read_project()` lê os arquivos exatamente como o compilador: segue as
+linhas `INCLUDE` do `.synp` (ignorando as comentadas), mantém separados arquivos
+de mesmo nome em pastas diferentes (as chaves são caminhos relativos ao `.synp`)
+e acusa como erro um `INCLUDE` ausente, em vez de pulá-lo. Devolve um objeto
+`ProjectFiles` com `template_path`, `template_content`, `project_content`,
+`annotation_contents`, `ontology_contents`, `bibliography_contents` (`None` quando o projeto não declara `.bib`) e
+`includes`; `files.load()` repassa tudo a `synesis.load()` e junta os erros de
+leitura ao resultado. Também carrega o `INCLUDE DATASET` em `dataset_index`. Prefira-o a varrer a pasta manualmente.
 
 ### Célula 3: Analisar
 

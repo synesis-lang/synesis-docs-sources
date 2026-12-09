@@ -27,7 +27,10 @@ lang: pt-BR
 
 website:
   title: "Synesis Language"
+  favicon: ../images/mark.svg
   navbar:
+    logo: ../images/mark.svg
+    logo-alt: "Synesis"
     title-href: "../../landing/pt/"
     left:
       - href: index.qmd

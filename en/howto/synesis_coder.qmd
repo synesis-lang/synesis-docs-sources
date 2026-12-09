@@ -281,6 +281,28 @@ END ONTOLOGY
 
 A block that still fails validation after the correction attempts goes to a separate file (`ontology.syno.rejected`). The `.syno` stays compilable.
 
+## Internal Codebook {#sec-codebook}
+
+When coding by hand, a researcher keeps a codebook: each code with the sense in which it was used and examples. `synesis-coder` builds the equivalent on every run, from the annotations already saved in the project, and sends it to the model together with the concept list:
+
+- **concept cards**: for the most used concepts, the number of uses and sources and one excerpt where the concept was applied;
+- **examples per value**: for each `CHAIN` relation and each `ENUMERATED`/`ORDERED` value, the same number of examples, with no frequency, so the model is not pulled toward the most common value.
+
+Nothing is saved: the cards are rebuilt from the `.syn` files on every load. When you correct an annotation, the next run already uses the correction. A project with no annotations yet has no cards; only the template guides the model. The critic (`critique`, `refine`, `--verify`) does not receive the cards.
+
+In a test with one project and 20 references, the cards halved the number of new concepts and improved the choice of relation, without lowering fidelity to the text and to the `GUIDELINES`. To turn it off: `SYNESIS_CODER_CODEBOOK=0`.
+
+## Use by agents {#sec-agentes}
+
+An agent (or a script) drives `synesis-coder` without parsing text:
+
+- **Summary and error in JSON.** On batch commands, `--json file` writes the run summary. When the command fails, the file carries `error` with a code (`C002` file not found, `C003` invalid input, `C005` missing credential, `C010` inputs changed, `C040` budget reached, `C075` path outside the project…), a message and a hint. Exit codes: `0` done, `1` error, `2` usage, `3` pending, `4` conflict.
+- **Published schemas.** `synesis-coder schema summary` (also `unit`, `error`, `json-output`) prints the JSON Schema of each output.
+- **Progress.** The report `<project>.runs/<run>/units.jsonl` gets one line per task as soon as it finishes; reading it during the run is safe. `synesis-coder status project.synp --json` (or `--run-dir folder`) reports `in_progress`.
+- **Spending cap.** `--budget-tokens N` (input plus output of every call of the run) and `--budget-cost US$` (with `SYNESIS_CODER_PRICE_IN`/`_OUT`, US$ per million tokens). Once the cap is reached, no new call starts; the remaining tasks stay pending (exit 3) and can be resumed with `--resume`. Not to be confused with `--max-tokens`, the output limit of each call.
+- **File queue (no API key).** Through the Python API, `QueueClient(folder)` turns each model call into a request (`requests/<id>.md` and `.json`); another agent writes the answer to `responses/<id>.txt`, and the next run uses it. Repeat until nothing is pending.
+- **MCP server.** `pip install "synesis-coder[mcp]"` and `synesis-coder mcp`: tools `project_info`, `prompt`, `run_abstract`, `run_document`, `run_dataset`, `status` and `schema`. Every run requires `budget_tokens` and an output folder outside the project folder; accepting the annotations remains the researcher's decision. Failures come back with `isError=true` and the error object as JSON; runs send progress notifications. **Compatibility:** MCP protocol `2025-11-25`, through the Python SDK `mcp` 1.27.x (`mcp>=1.27,<2`), stdio transport; the `2026-07-28` revision is not supported. In short: integration with agents over MCP/stdio, with versioned JSON contracts and tested behavior; not a claim of conformance with every protocol revision.
+
 ## Structured Generation (JSON Schema) {#sec-json-schema}
 
 When the model supports structured output, `synesis-coder` asks only for the field **values**, with a JSON Schema derived from the template, and assembles the block in code. This removes syntax errors by construction. Without support the tool uses free text; compiler validation is the same.
@@ -330,7 +352,9 @@ Every quotation of every `QUOTATION` field gets one of three states:
 | *not found* | it is not: the model rewrote instead of quoting |
 | *unverifiable* | there is no source text for that reference |
 
-Sources are the `<bibref>.txt` or `.md` files of `--source-dir`, then the abstracts of the `.bib`. `--literal` compares without normalization; `--strict` exits with code 1 if any quotation is not found or unverifiable.
+Sources are the `<bibref>.txt` or `.md` files of `--source-dir`, then the abstracts of the `.bib`. `--literal` compares without normalization; `--strict` exits with code 3 if any quotation is not found or unverifiable.
+
+Exit codes (from version 0.16.0): 0 completed; 1 error; 2 wrong command usage; 3 completed with pending tasks (in batch commands, some task failed, was inconclusive or has no record; in `anchor --strict`, a quotation was not verified); 4 conflict (a project input changed during the run and nothing was written). The `item` command uses only 0 and 1. `synesis-coder status project.synp` lists the pending tasks of the last run.
 
 ---
 
@@ -494,6 +518,9 @@ The instruction for each field comes, in this order, from `GUIDELINES`, from `DE
 | `SYNESIS_CODER_THINKING_BUDGET` | `0` | above 0 asks for reasoning |
 | `SYNESIS_CODER_EFFORT` | model's | `low` to `max` (Anthropic) |
 | `SYNESIS_CODER_MAX_RPM`, `_MAX_INPUT_TPM`, `_MAX_OUTPUT_TPM` | `50`, `40000`, `8000` | limits (Anthropic) |
+| `SYNESIS_CODER_CODEBOOK` | `200` | maximum number of concept cards; `0` turns the internal codebook off |
+| `SYNESIS_CODER_BUDGET_TOKENS` | — | token cap of the run (input + output, all calls) |
+| `SYNESIS_CODER_BUDGET_COST` | — | cap in US$; needs `SYNESIS_CODER_PRICE_IN` and `_OUT` (US$ per million tokens) |
 | `SYNESIS_CODER_REQUIRE_GUIDELINES` | off | requires `GUIDELINES` in every field |
 | `SYNESIS_CODER_ENV_FILE` | — | shared defaults file |
 

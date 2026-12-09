@@ -1,13 +1,13 @@
 ---
 title: "Synesis"
-subtitle: "The confluence of information into intelligence."
+subtitle: "From natural-language knowledge to traceable computational structures"
 ---
 
 # Welcome to the Synesis Language
 
 Human knowledge is naturally intricate, full of nuances and deep connections. That complexity is valuable; complication arises when we lack adequate methods for organizing what we know. **Synesis** is a declarative domain-specific language (DSL) created for those who need more than simple notes: it provides methods of **knowledge consolidation**.
 
-Synesis acts as **a compiler for analytical thinking**. It receives interpretations and annotations in plain text files, validates their logical consistency and turns them into canonical, rigorous structures, organized according to objectives defined in advance by the user.
+In practice, Synesis turns knowledge expressed in natural language into **traceable, validated and interoperable** computational structures, whether it is produced by people or by artificial intelligence. It receives interpretations and annotations in plain text files, checks the rules the project itself declares and produces outputs for analysis, graphs, vocabularies and AI applications. The method of interpretation is declared in the *template*, not imposed by the language.
 
 By delegating logical organization to a canonical structure, Synesis shows that discipline is a form of freedom. With the structure secured, the mind stays free for what truly matters: interpretation, nuance and insight. This is possible thanks to its level of abstraction, which sets minimal structural principles — **sources, meaningful excerpts and conceptual organization**.
 

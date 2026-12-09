@@ -1,13 +1,13 @@
 ---
 title: "Synesis"
-subtitle: "Linguagem para consolidação de conhecimento"
+subtitle: "Do conhecimento em linguagem natural a estruturas computacionais rastreáveis"
 ---
 
 # Bem-vindo à linguagem Synesis
 
 O conhecimento humano é naturalmente intrincado, repleto de nuances e conexões profundas. Essa complexidade é valiosa, mas a complicação surge quando nos faltam métodos adequados para organizar esses saberes. A **Synesis** é uma linguagem de domínio específico (DSL) declarativa, criada para quem busca mais do que simples anotações: ela proporciona métodos de **consolidação de conhecimento**.
 
-Synesis atua como **um compilador para o pensamento analítico**. Ela recebe interpretações e anotações em arquivos de texto puro, valida sua consistência lógica e as transforma em estruturas canônicas e rigorosas, organizadas conforme os objetivos específicos pré-definidos pelo usuário.
+Em termos práticos, a Synesis transforma conhecimento expresso em linguagem natural em estruturas computacionais **rastreáveis, validadas e interoperáveis**, seja ele produzido por pessoas ou por inteligência artificial. Ela recebe interpretações e anotações em arquivos de texto puro, verifica as regras que o próprio projeto declara e gera saídas para análise, grafos, vocabulários e aplicações de IA. O método de interpretação é declarado no *template*, não imposto pela linguagem.
 
 Ao delegar a organização lógica para uma estrutura canônica, a Synesis demonstra que a disciplina é uma forma de liberdade. Com a estrutura assegurada, a mente permanece livre para o que realmente importa: interpretação, nuance e insight. Isso é possível devido ao seu nível de abstração, que estabelece princípios estruturais mínimos — **fontes, recortes significativos e organização conceitual**.
 

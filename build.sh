@@ -23,6 +23,9 @@ cp -r ns _site/ns
 echo "📥 Copiando downloads (Skill do Claude Desktop)..."
 cp -r downloads _site/downloads
 
+echo "🏠 Copiando landing pages (PT em landing/pt, EN em landing/)..."
+cp -r synesis-landing _site/landing
+
 echo "🌐 Copiando CNAME (domínio personalizado)..."
 cp CNAME _site/CNAME
 

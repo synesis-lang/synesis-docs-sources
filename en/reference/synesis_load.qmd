@@ -342,6 +342,12 @@ print(result.get_diagnostics(verbose=False))  # one line per problem
 | `to_alpaca_pairs()` | `instruction`/`input`/`output` pairs |
 | `to_okf_files(generated_at=None)` | `{path: content}` of an OKF bundle |
 
+All export methods require a successful compilation: when `success` is `False`
+(any error, including template errors), the `to_*` methods return an empty
+result and `to_dataframe()` raises `ValueError`. Check `result.has_errors()` and
+`result.get_diagnostics()` first. `linked_project` stays available for editors
+even when there are errors.
+
 ### `to_json_dict()`
 
 ```python
@@ -459,21 +465,22 @@ pd.set_option("display.max_colwidth", 100)
 ### Cell 2: Read the Project Files
 
 ```python
-from pathlib import Path
+files = synesis.read_project("my_project/project.synp")
+print(files.get_diagnostics())   # missing or unreadable INCLUDEs, if any
 
-base = Path("my_project")
-read = lambda p: p.read_text(encoding="utf-8")
-
-result = synesis.load(
-    project_content=read(base / "project.synp"),
-    template_content=read(base / "template.synt"),
-    annotation_contents={p.name: read(p) for p in base.glob("*.syn")},
-    ontology_contents={p.name: read(p) for p in base.glob("*.syno")},
-    bibliography_content=read(base / "references.bib"),
-)
-
+result = files.load()            # same rules as `synesis compile`
 print(f"Success: {result.success}")
 ```
+
+`synesis.read_project()` reads the files exactly as the compiler does: it
+follows the `INCLUDE` lines of the `.synp` (ignoring commented ones), keeps
+files with the same name in different folders apart (keys are paths relative
+to the `.synp`), and reports a missing `INCLUDE` as an error instead of
+skipping it. It returns a `ProjectFiles` object with `template_path`,
+`template_content`, `project_content`, `annotation_contents`,
+`ontology_contents`, `bibliography_contents` (`None` when the project declares no `.bib`) and `includes`; `files.load()`
+passes them to `synesis.load()` and merges the reading errors into the
+result. It also loads `INCLUDE DATASET` into `dataset_index`. Prefer it over globbing the folder by hand.
 
 ### Cell 3: Analyse
 

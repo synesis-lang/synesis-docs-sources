@@ -36,7 +36,10 @@ synesis-docs-sources/
 │   ├── _quarto.yml              # (exceção: reference/organizing_model.qmd)
 │   └── ...
 ├── images/                      # Assets visuais (25 imagens)
-├── synesis-landing/             # Páginas de landing
+├── synesis-landing/             # Landing pages (publicadas em /landing/)
+│   ├── index.html               # Inglês  (/landing/)
+│   ├── pt/index.html            # Português (/landing/pt/)
+│   └── assets/                  # Fontes locais, logomarca e imagem de compartilhamento
 ├── index.qmd                   # Página raiz com redirecionamento automático
 ├── _quarto.yml                  # Configuração global
 ├── synesis.scss                 # Tema customizado

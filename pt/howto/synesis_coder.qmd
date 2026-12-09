@@ -281,6 +281,28 @@ Campos `ORDERED` são gravados pelo **índice** (`aspect: 11`).
 
 Um bloco que não passa na validação, depois das tentativas de correção, vai para um arquivo à parte (`ontologia.syno.rejected`). O `.syno` continua compilável.
 
+## Codebook interno {#sec-codebook}
+
+Ao codificar à mão, o pesquisador mantém um codebook: cada código com o sentido em que foi usado e exemplos. O `synesis-coder` monta o equivalente a cada execução, a partir das anotações já gravadas no projeto, e o envia ao modelo junto com a lista de conceitos:
+
+- **fichas de conceito**: para os conceitos mais usados, o número de usos e de fontes e um trecho em que o conceito foi aplicado;
+- **exemplos por valor**: para cada relação de `CHAIN` e cada valor de `ENUMERATED`/`ORDERED`, o mesmo número de exemplos, sem frequência, para o modelo não puxar o valor mais comum.
+
+Nada é gravado: as fichas são recalculadas dos `.syn` a cada carregamento. Quando você corrige uma anotação, a próxima execução já usa a correção. Num projeto ainda sem anotações não há fichas; só o template orienta. O crítico (`critique`, `refine`, `--verify`) não recebe as fichas.
+
+Num teste com um projeto e 20 referências, as fichas reduziram à metade os conceitos novos e melhoraram a escolha da relação, sem piorar a fidelidade ao texto e às `GUIDELINES`. Para desligar: `SYNESIS_CODER_CODEBOOK=0`.
+
+## Uso por agentes {#sec-agentes}
+
+Um agente (ou um script) dirige o `synesis-coder` sem interpretar texto:
+
+- **Resumo e erro em JSON.** Nos comandos em lote, `--json arquivo` grava o resumo da execução. Se o comando falha, o arquivo traz `error` com código (`C002` arquivo não encontrado, `C003` entrada inválida, `C005` credencial ausente, `C010` entradas mudaram, `C040` teto atingido, `C075` caminho fora do projeto…), mensagem e dica. Códigos de saída: `0` concluído, `1` erro, `2` uso, `3` pendente, `4` conflito.
+- **Esquemas publicados.** `synesis-coder schema summary` (também `unit`, `error`, `json-output`) imprime o JSON Schema de cada saída.
+- **Progresso.** O relatório `<projeto>.runs/<execução>/units.jsonl` recebe uma linha por tarefa assim que ela termina; ler durante a execução é seguro. `synesis-coder status projeto.synp --json` (ou `--run-dir pasta`) informa `in_progress`.
+- **Teto de gasto.** `--budget-tokens N` (soma de entrada e saída de todas as chamadas da execução) e `--budget-cost US$` (com `SYNESIS_CODER_PRICE_IN`/`_OUT`, em US$ por milhão de tokens). Atingido o teto, nenhuma chamada nova começa; as tarefas restantes ficam pendentes (código 3) e podem ser retomadas com `--resume`. Não confundir com `--max-tokens`, o limite de saída de cada chamada.
+- **Fila de arquivos (sem chave de API).** Pela API Python, `QueueClient(pasta)` transforma cada chamada ao modelo num pedido (`requests/<id>.md` e `.json`); outro agente grava a resposta em `responses/<id>.txt`, e a execução seguinte a usa. Repita até não haver pendências.
+- **Servidor MCP.** `pip install "synesis-coder[mcp]"` e `synesis-coder mcp`: ferramentas `project_info`, `prompt`, `run_abstract`, `run_document`, `run_dataset`, `status` e `schema`. Toda execução exige `budget_tokens` e uma pasta de saída fora da pasta do projeto; aceitar as anotações continua sendo decisão do pesquisador. Falhas voltam com `isError=true` e o objeto de erro em JSON; execuções notificam o progresso. **Compatibilidade:** protocolo MCP `2025-11-25`, pelo SDK Python `mcp` 1.27.x (`mcp>=1.27,<2`), transporte stdio; a revisão `2026-07-28` não é suportada. Em resumo: integração com agentes por MCP/stdio, com contratos JSON versionados e comportamento testado; não é uma declaração de conformidade com todas as revisões do protocolo.
+
 ## Geração estruturada (JSON Schema) {#sec-json-schema}
 
 Quando o modelo suporta saída estruturada, o `synesis-coder` pede apenas os **valores** dos campos, com um JSON Schema derivado do template, e monta o bloco em código. Isso elimina por construção os erros de sintaxe. Sem suporte, a ferramenta usa texto livre; a validação pelo compilador é a mesma.
@@ -330,7 +352,9 @@ Cada citação de cada campo `QUOTATION` recebe um de três estados:
 | *not found* | não está: o modelo reescreveu em vez de citar |
 | *unverifiable* | não há texto-fonte para aquela referência |
 
-As fontes são os arquivos `<bibref>.txt` ou `.md` de `--source-dir` e, em seguida, os resumos do `.bib`. `--literal` compara sem normalização; `--strict` sai com código 1 se alguma citação não for encontrada ou verificável.
+As fontes são os arquivos `<bibref>.txt` ou `.md` de `--source-dir` e, em seguida, os resumos do `.bib`. `--literal` compara sem normalização; `--strict` sai com código 3 se alguma citação não for encontrada ou verificável.
+
+Códigos de saída (a partir da versão 0.16.0): 0 concluído; 1 erro; 2 uso incorreto do comando; 3 concluído com pendências (nos comandos em lote, alguma tarefa falhou, ficou inconclusiva ou sem registro; no `anchor --strict`, citação não verificada); 4 conflito (uma entrada do projeto mudou durante a execução e nada foi gravado). O comando `item` usa só 0 e 1. `synesis-coder status projeto.synp` mostra as pendências da última execução.
 
 ---
 
@@ -494,6 +518,9 @@ A instrução de cada campo vem, nesta ordem, de `GUIDELINES`, de `DESCRIPTION` 
 | `SYNESIS_CODER_THINKING_BUDGET` | `0` | maior que 0 pede raciocínio |
 | `SYNESIS_CODER_EFFORT` | do modelo | `low` a `max` (Anthropic) |
 | `SYNESIS_CODER_MAX_RPM`, `_MAX_INPUT_TPM`, `_MAX_OUTPUT_TPM` | `50`, `40000`, `8000` | limites (Anthropic) |
+| `SYNESIS_CODER_CODEBOOK` | `200` | número máximo de fichas de conceito; `0` desliga o codebook interno |
+| `SYNESIS_CODER_BUDGET_TOKENS` | — | teto de tokens da execução (entrada + saída, todas as chamadas) |
+| `SYNESIS_CODER_BUDGET_COST` | — | teto em US$; exige `SYNESIS_CODER_PRICE_IN` e `_OUT` (US$ por milhão de tokens) |
 | `SYNESIS_CODER_REQUIRE_GUIDELINES` | desligado | exige `GUIDELINES` em todo campo |
 | `SYNESIS_CODER_ENV_FILE` | — | arquivo de padrões compartilhado |
 
