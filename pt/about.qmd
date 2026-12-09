@@ -107,15 +107,15 @@ O que esse trabalho trouxe para a trajetória do Synesis foi a validação em es
 
 ### 2023 — SocioAtlas para Google Sheets
 
-Tanto o SocioAtlas original quanto o pipeline de diagnóstico compartilhavam uma limitação: dependiam de software instalado localmente ou de ambientes profissionais específicos. Por que não reconstruir a essência do método em uma plataforma acessível a qualquer pesquisador, em qualquer lugar? O **SocioAtlas para Google Sheets** — um complemento em **Google Apps Script** publicado no Google Workspace Marketplace — transformava uma planilha comum em um banco de conhecimento. O pesquisador marcava trechos no Google Docs, e o sistema importava e organizava os dados e gerava matrizes de análise multimodal automaticamente. O link para essa antiga versão ainda está [disponível aqui](https://workspace.google.com/marketplace/app/socioatlas/113414702386), assim como o site com [a documentação](https://www.socioatlas.xyz/).
+Tanto o SocioAtlas original quanto o pipeline de diagnóstico compartilhavam uma limitação: dependiam de software instalado localmente ou de ambientes profissionais específicos. Por que não reconstruir a essência do método em uma plataforma acessível a qualquer pesquisador, em qualquer lugar? O **SocioAtlas para Google Sheets** — um complemento em **Google Apps Script** publicado no Google Workspace Marketplace — transformava uma planilha comum em um banco de conhecimento. O pesquisador marcava trechos no Google Docs, e o sistema importava e organizava os dados e gerava matrizes de análise multimodal automaticamente. O link para essa antiga versão ainda está [disponível aqui](https://workspace.google.com/marketplace/app/socioatlas/113414702386), assim como o site com [a documentação arquivada](https://github.com/debritto/debritto.github.io).
 
 As anotações eram feitas no Google Docs, onde os itens eram destacados e comentados, enquanto os conceitos eram identificados por meio de tags.
 
-![Sistema de anotação no Google Docs](https://www.socioatlas.xyz/itemizacao.gif)
+![Sistema de anotação no Google Docs](../images/synesis_history/socioatlas_itemizacao.gif)
 
 O SocioAtlas lia os documentos analisados e importava os dados para uma planilha do Google Sheets, na qual eram realizadas a análise e a geração do grafo de conhecimento.
 
-![Sistema de anotação no Google Docs](https://www.socioatlas.xyz/tela_grafico.gif)
+![Sistema de anotação no Google Docs](../images/synesis_history/socioatlas_tela_grafico.gif)
 
 A colaboração em equipe foi conquistada. A profundidade, não. A planilha é um ambiente tabular, projetado para dados em linhas e colunas. Anotações aninhadas, relações tipadas e hierarquias de conceitos geravam fricção constante. Cada nova exigência metodológica demandava soluções frágeis. Uma ferramenta de pesquisa não poderia depender de adaptações tão suscetíveis a falhas.
 

@@ -107,15 +107,15 @@ What this work brought to the Synesis path was validation at professional scale 
 
 ### 2023 — SocioAtlas for Google Sheets
 
-Both the original SocioAtlas and the diagnosis pipeline shared a limitation: they depended on locally installed software or specific professional environments. Why not rebuild the essence of the method on a platform accessible to any researcher, anywhere? **SocioAtlas for Google Sheets** — a **Google Apps Script** add-on published on the Google Workspace Marketplace — turned an ordinary spreadsheet into a knowledge base. The researcher marked passages in Google Docs, and the system imported and organized the data and generated multimodal analysis matrices automatically. The link to that old version is still [available here](https://workspace.google.com/marketplace/app/socioatlas/113414702386), as is the site with [the documentation](https://www.socioatlas.xyz/).
+Both the original SocioAtlas and the diagnosis pipeline shared a limitation: they depended on locally installed software or specific professional environments. Why not rebuild the essence of the method on a platform accessible to any researcher, anywhere? **SocioAtlas for Google Sheets** — a **Google Apps Script** add-on published on the Google Workspace Marketplace — turned an ordinary spreadsheet into a knowledge base. The researcher marked passages in Google Docs, and the system imported and organized the data and generated multimodal analysis matrices automatically. The link to that old version is still [available here](https://workspace.google.com/marketplace/app/socioatlas/113414702386), as is the site with [the archived documentation](https://github.com/debritto/debritto.github.io).
 
 Annotations were made in Google Docs, where items were highlighted and commented, while concepts were identified through tags.
 
-![Annotation system in Google Docs](https://www.socioatlas.xyz/itemizacao.gif)
+![Annotation system in Google Docs](../images/synesis_history/socioatlas_itemizacao.gif)
 
 SocioAtlas read the analyzed documents and imported the data into a Google Sheets spreadsheet, where analysis and knowledge graph generation took place.
 
-![Annotation system in Google Docs](https://www.socioatlas.xyz/tela_grafico.gif)
+![Annotation system in Google Docs](../images/synesis_history/socioatlas_tela_grafico.gif)
 
 Team collaboration was achieved. Depth was not. A spreadsheet is a tabular environment, designed for data in rows and columns. Nested annotations, typed relations and concept hierarchies caused constant friction. Each new methodological requirement demanded fragile solutions. A research tool could not depend on such failure-prone adaptations.
 
