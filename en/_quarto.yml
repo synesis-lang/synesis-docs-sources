@@ -39,6 +39,8 @@ website:
         menu:
           - href: tutorials/getting-started.qmd
             text: Getting Started
+          - href: tutorials/synesis_opencode.qmd
+            text: Synesis assistant in OpenCode
           - href: tutorials/synesis_claude_desktop.qmd
             text: Synesis in Claude Desktop (Skill)
           - href: tutorials/guia_pesquisadores.qmd

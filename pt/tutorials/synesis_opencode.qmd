@@ -1,0 +1,145 @@
+---
+title: "O assistente Synesis no OpenCode"
+subtitle: "Instalação passo a passo, com imagens, para quem nunca usou um terminal"
+number-sections: false
+---
+
+O **assistente Synesis** ajuda você a montar e conduzir uma pesquisa qualitativa na linguagem Synesis: ele instala as ferramentas, monta com você o template do projeto, codifica as fontes com um modelo de IA, confere se cada trecho citado existe na fonte e abre o projeto em páginas de leitura. Você conversa em português e aprova cada passo.
+
+Esta página mostra como instalá-lo no **OpenCode Desktop**, um programa gratuito e de código aberto. Prefere o Claude? Veja [Synesis no Claude Desktop](synesis_claude_desktop.qmd): o assistente é o mesmo, e os arquivos do projeto também.
+
+::: {.callout-note}
+## Tempo e requisitos
+Uns 10 minutos. Um computador com **Windows 10 ou 11** e internet durante a instalação. No macOS e no Linux a instalação é manual: veja [macOS e Linux](#macos-e-linux) no fim da página.
+:::
+
+## Antes de começar: qual modelo de IA? {#modelo}
+
+O assistente precisa de um modelo de IA para conversar e para codificar as fontes. Você escolhe um na instalação e pode trocar depois. Pense primeiro no **tipo de material** da sua pesquisa:
+
+| Opção | O que é | Custo | Para onde vão os textos |
+|---|---|---|---|
+| **Modelos gratuitos do OpenCode** | já vêm no OpenCode, escolhidos numa lista | gratuito | para a empresa de cada modelo |
+| **Serviço pago na nuvem** | uma chave de API de um provedor (por exemplo, Anthropic ou OpenRouter) | pago por uso | para o provedor escolhido |
+| **Servidor do laboratório** | um modelo instalado num computador da sua universidade ou grupo (llama.cpp, Ollama) | o da instituição | ficam no servidor da instituição |
+| **Ollama no seu computador** | um modelo instalado na sua máquina | gratuito, exige um computador potente | não saem do seu computador |
+
+::: {.callout-important}
+## Dados confidenciais
+Entrevistas com nomes, dados de saúde ou material sob sigilo ético **não devem** ir para modelos gratuitos nem para serviços na nuvem. Para esse material, use um servidor do laboratório ou o Ollama, e confirme com a equipe de TI onde o modelo roda. O assistente pergunta sobre isso antes de abrir qualquer fonte.
+:::
+
+## Passo 1 · Baixe e rode o instalador {#passo-1}
+
+1. Baixe o instalador: [**instalar-synesis-windows.cmd**](https://github.com/synesis-lang/synesis-skill/releases/latest/download/instalar-synesis-windows.cmd). O link sempre traz a versão mais nova.
+2. Dê dois cliques no arquivo baixado.
+3. O Windows pode avisar **"O Windows protegeu o computador"**, porque o arquivo não tem assinatura digital. Clique em **Mais informações** e depois em **Executar assim mesmo**.
+
+Uma janela preta se abre e o instalador trabalha sozinho, em cinco etapas:
+
+1. instala o **OpenCode Desktop**, pelo canal oficial do Windows, se ele ainda não estiver no computador;
+2. instala o **assistente Synesis** (a skill, o agente e o comando `/synesis`);
+3. instala as **ferramentas Synesis** (`synesis`, `synesis-coder`, `synesis-help`);
+4. pergunta qual **modelo de IA** usar (Passo 2);
+5. cria o atalho **Synesis** na área de trabalho.
+
+![O instalador no fim: as cinco etapas e o relatório](../../images/opencode/01-instalador.png){fig-alt="Janela do instalador com a pergunta sobre o modelo de IA respondida e o relatório final da instalação"}
+
+<span class="text-muted small">Na imagem, o endereço do servidor foi trocado por um exemplo. As mensagens do instalador estão em inglês, como as de todas as ferramentas Synesis.</span>
+
+Quando aparecer **"Pressione qualquer tecla para continuar"**, a instalação terminou.
+
+## Passo 2 · Escolha o modelo de IA {#passo-2}
+
+Na etapa 4, o instalador pergunta:
+
+```
+Which AI model will the assistant use?
+  1. A server of my lab or university (llama.cpp or Ollama)
+  2. Ollama on this computer
+  3. A cloud provider (paid; chosen inside OpenCode)
+Type 1, 2 or 3:
+```
+
+- **1 · Servidor do laboratório:** digite `1` e depois o endereço que a equipe de TI informou (algo como `http://192.168.0.10:8080`). O instalador pergunta ao servidor quais modelos existem e mostra a lista.
+- **2 · Ollama:** digite `2`, se o Ollama já estiver instalado e com um modelo baixado no seu computador.
+- **3 · Nuvem ou modelos gratuitos:** digite `3`. O modelo é escolhido dentro do OpenCode, no seletor de modelos (abaixo).
+
+Dentro do OpenCode, o seletor de modelos fica abaixo da caixa de mensagem. Nele aparecem o modelo que o instalador configurou e os **modelos gratuitos** do OpenCode (grupo *Free*). Para um serviço pago, use o **+** no alto do seletor e cole a chave do provedor ali, nunca na conversa.
+
+![O seletor de modelos do OpenCode](../../images/opencode/03-modelos.png){fig-alt="Lista de modelos no OpenCode: o modelo do servidor do laboratório e os modelos gratuitos"}
+
+## Passo 3 · Abra o Synesis e a pasta da pesquisa {#passo-3}
+
+1. Dê dois cliques no atalho **Synesis** da área de trabalho. Use sempre esse atalho: ele prepara o acesso aos grafos de pesquisa, quando houver (veja [Depois da instalação](#depois)).
+2. Clique no **+** no alto da janela para começar uma conversa nova.
+3. Abaixo da caixa de mensagem, clique no nome da pasta e escolha **Adicionar projeto**. Selecione a pasta onde estão (ou vão ficar) os arquivos da sua pesquisa.
+
+Confira três coisas antes de escrever: o agente **Synesis**, o modelo escolhido e o caminho da sua pasta.
+
+![Uma conversa nova, na pasta da pesquisa](../../images/opencode/02-pasta.png){fig-alt="Tela inicial do OpenCode com o agente Synesis, o modelo do laboratório e a pasta hortas-comunitarias"}
+
+## Passo 4 · Digite `/synesis` {#passo-4}
+
+Escreva `/synesis` na caixa de mensagem. O OpenCode mostra o comando; aperte **Enter** duas vezes (uma para escolher, outra para enviar).
+
+![O comando /synesis](../../images/opencode/04-comando.png){fig-alt="A caixa de mensagem com /synesis e a sugestão do comando"}
+
+Você também pode escrever o pedido depois do comando, por exemplo `/synesis quero analisar 12 entrevistas sobre hortas comunitárias`, ou só conversar normalmente.
+
+## Passo 5 · Aprove cada passo {#passo-5}
+
+Antes de rodar um comando ou mudar um arquivo, o assistente pede licença:
+
+![O pedido de permissão](../../images/opencode/05-permissao.png){fig-alt="Caixa Permissão necessária com o comando a executar e os botões Negar, Permitir sempre e Permitir uma vez"}
+
+- **Permitir uma vez:** autoriza só este comando. Recomendado no começo.
+- **Permitir sempre:** autoriza comandos como este sem perguntar de novo.
+- **Negar:** o assistente não executa e procura outro caminho, ou pergunta a você.
+
+É assim que você mantém o controle: nada acontece no seu computador sem passar por esta caixa.
+
+A primeira pergunta do assistente é sempre sobre **confidencialidade**: se o material tem dados pessoais e como ele deve tratá-lo. Só depois ele abre as fontes.
+
+![A primeira pergunta: confidencialidade](../../images/opencode/06-confidencialidade.png){fig-alt="O assistente em português pergunta se os materiais têm dados confidenciais e oferece as modalidades nuvem, exposição reduzida e local"}
+
+## Depois da instalação {#depois}
+
+A partir daqui, o assistente conduz. Algumas coisas que você pode pedir:
+
+- **"Quero começar um projeto com estas entrevistas."** Ele monta com você o template, com as regras de codificação de cada campo.
+- **"Codifique a primeira entrevista."** O modelo de IA codifica; você lê e aceita.
+- **"Confira as citações."** Ele verifica se cada trecho citado existe de fato na fonte.
+- **"Quero ver o projeto."** Ele gera a **Visão do projeto**, uma página que abre no navegador. Na aba **Leitura**, cada fonte aparece com os trechos anotados destacados e as anotações ao lado; na aba **Navegar**, você vai de uma referência às suas anotações, de uma relação às cadeias que a usam, de um tópico aos seus conceitos.
+
+![A aba Leitura da Visão do projeto](../../images/opencode/07-leitura.png){fig-alt="Página da Visão do projeto: o texto de uma fonte com os trechos destacados e, ao lado, as anotações com códigos e cadeias"}
+
+**Grafos de pesquisa.** Alguns projetos oferecem acesso a um banco de grafos (ArcadeDB, Neo4j) por um arquivo `.mcpb`, enviado pela coordenação. Para usá-lo, escreva `/synesis grafo` e o nome do arquivo. Uma janela do Windows pede o usuário e a senha; a senha fica guardada no cofre de senhas do Windows, nunca num arquivo ou na conversa. Depois, feche o OpenCode e abra de novo pelo atalho **Synesis**.
+
+## Atualizar {#atualizar}
+
+Rode o instalador de novo: ele baixa a versão mais nova e não mexe nos seus projetos nem nas suas configurações do OpenCode. O próprio assistente avisa quando existe uma versão nova.
+
+## macOS e Linux {#macos-e-linux}
+
+Ainda não há instalador. Os passos manuais:
+
+1. Instale o [OpenCode Desktop](https://opencode.ai/download).
+2. Instale o `uv` ([instruções](https://docs.astral.sh/uv/getting-started/installation/)).
+3. Baixe e descompacte [**synesis-kit-opencode.zip**](https://github.com/synesis-lang/synesis-skill/releases/latest/download/synesis-kit-opencode.zip).
+4. Copie as pastas do kit para a pasta de configuração do OpenCode, `~/.config/opencode/`:
+   - `skills/synesis` → `~/.config/opencode/skills/synesis`
+   - `opencode/agents/synesis.md` → `~/.config/opencode/agents/`
+   - `opencode/commands/synesis.md` → `~/.config/opencode/commands/`
+5. No terminal, rode `sh ~/.config/opencode/skills/synesis/scripts/install.sh` para instalar as ferramentas Synesis.
+6. Abra o OpenCode, escolha o modelo e digite `/synesis`.
+
+## Se algo der errado {#problemas}
+
+| O que acontece | O que fazer |
+|---|---|
+| O Windows bloqueia o instalador | Clique em **Mais informações** e em **Executar assim mesmo**. Num computador da instituição, a equipe de TI pode precisar liberar. |
+| O instalador diz que o servidor não respondeu | Confira o endereço com quem cuida do servidor e rode o instalador de novo. |
+| `/synesis` não aparece na lista | Feche o OpenCode e abra pelo atalho **Synesis**. |
+| O modelo aparece como "indisponível" | Escolha outro modelo no seletor (Passo 2). |
+| Outro problema | Abra uma [issue no GitHub](https://github.com/synesis-lang/synesis-skill/issues) dizendo o que você fez e o que apareceu na tela. |

@@ -1,0 +1,145 @@
+---
+title: "The Synesis assistant in OpenCode"
+subtitle: "Step-by-step installation, with pictures, for people who have never used a terminal"
+number-sections: false
+---
+
+The **Synesis assistant** helps you set up and run a qualitative research project in the Synesis language: it installs the tools, builds the project's template with you, codes your sources with an AI model, checks that every quoted excerpt exists in its source, and opens the project in reading pages. You talk in your own language and approve every step.
+
+This page shows how to install it in **OpenCode Desktop**, a free, open-source program. Prefer Claude? See [Synesis in Claude Desktop](synesis_claude_desktop.qmd): it is the same assistant, and the project files are the same too.
+
+::: {.callout-note}
+## Time and requirements
+About 10 minutes. A computer with **Windows 10 or 11** and internet during installation. On macOS and Linux the installation is manual: see [macOS and Linux](#macos-and-linux) at the end of the page.
+:::
+
+## Before you start: which AI model? {#model}
+
+The assistant needs an AI model to talk with you and to code your sources. You choose one during installation and can change it later. Think first about the **kind of material** in your study:
+
+| Option | What it is | Cost | Where your texts go |
+|---|---|---|---|
+| **OpenCode's free models** | come with OpenCode, picked from a list | free | to the company behind each model |
+| **Paid cloud service** | an API key from a provider (for example Anthropic or OpenRouter) | pay per use | to the provider you chose |
+| **Your lab's server** | a model installed on a computer of your university or group (llama.cpp, Ollama) | your institution's | stay on the institution's server |
+| **Ollama on your computer** | a model installed on your own machine | free, needs a powerful computer | never leave your computer |
+
+::: {.callout-important}
+## Confidential data
+Interviews with names, health data or material under ethical confidentiality **should not** go to free models or cloud services. For that material, use your lab's server or Ollama, and check with your IT team where the model runs. The assistant asks about this before it opens any source.
+:::
+
+## Step 1 · Download and run the installer {#step-1}
+
+1. Download the installer: [**instalar-synesis-windows.cmd**](https://github.com/synesis-lang/synesis-skill/releases/latest/download/instalar-synesis-windows.cmd). The link always brings the newest version.
+2. Double-click the downloaded file.
+3. Windows may warn **"Windows protected your PC"**, because the file has no digital signature. Click **More info** and then **Run anyway**.
+
+A black window opens and the installer works on its own, in five stages:
+
+1. installs **OpenCode Desktop** from Windows' official channel, if it is not on the computer yet;
+2. installs the **Synesis assistant** (the skill, the agent and the `/synesis` command);
+3. installs the **Synesis tools** (`synesis`, `synesis-coder`, `synesis-help`);
+4. asks which **AI model** to use (Step 2);
+5. creates a **Synesis** shortcut on the desktop.
+
+![The installer at the end: the five stages and the report](../../images/opencode/01-instalador.png){fig-alt="Installer window with the AI model question answered and the final installation report"}
+
+<span class="text-muted small">In the picture the server address was replaced by an example. The last line is in the computer's language (Portuguese here).</span>
+
+When **"Press any key to continue"** appears, the installation is done.
+
+## Step 2 · Choose the AI model {#step-2}
+
+At stage 4 the installer asks:
+
+```
+Which AI model will the assistant use?
+  1. A server of my lab or university (llama.cpp or Ollama)
+  2. Ollama on this computer
+  3. A cloud provider (paid; chosen inside OpenCode)
+Type 1, 2 or 3:
+```
+
+- **1 · Lab server:** type `1` and then the address your IT team gave you (something like `http://192.168.0.10:8080`). The installer asks the server which models it has and shows the list.
+- **2 · Ollama:** type `2`, if Ollama is already installed with a model on your computer.
+- **3 · Cloud or free models:** type `3`. The model is chosen inside OpenCode, in the model picker (below).
+
+Inside OpenCode, the model picker sits below the message box. It lists the model the installer set up and OpenCode's **free models** (the *Free* group). For a paid service, use the **+** at the top of the picker and paste the provider's key there, never in the conversation.
+
+![OpenCode's model picker (Portuguese interface)](../../images/opencode/03-modelos.png){fig-alt="Model list in OpenCode: the lab server's model and the free models"}
+
+## Step 3 · Open Synesis and your research folder {#step-3}
+
+1. Double-click the **Synesis** shortcut on the desktop. Always use this shortcut: it prepares access to research graphs, when there are any (see [After installation](#after)).
+2. Click the **+** at the top of the window to start a new conversation.
+3. Below the message box, click the folder name and choose **Add project**. Select the folder where your study's files are (or will be).
+
+Check three things before you write: the **Synesis** agent, the chosen model and the path of your folder.
+
+![A new conversation, in the research folder](../../images/opencode/02-pasta.png){fig-alt="OpenCode start screen with the Synesis agent, the lab model and the hortas-comunitarias folder"}
+
+## Step 4 · Type `/synesis` {#step-4}
+
+Type `/synesis` in the message box. OpenCode shows the command; press **Enter** twice (once to pick it, once to send).
+
+![The /synesis command](../../images/opencode/04-comando.png){fig-alt="The message box with /synesis and the command suggestion"}
+
+You can also write your request after the command, for example `/synesis I want to analyse 12 interviews about community gardens`, or simply talk.
+
+## Step 5 · Approve every step {#step-5}
+
+Before running a command or changing a file, the assistant asks for permission:
+
+![The permission request](../../images/opencode/05-permissao.png){fig-alt="Permission box with the command to run and the buttons Deny, Allow always and Allow once"}
+
+- **Allow once:** authorizes this command only. Recommended at first.
+- **Allow always:** authorizes commands like this one without asking again.
+- **Deny:** the assistant does not run it and looks for another way, or asks you.
+
+This is how you stay in control: nothing happens on your computer without passing through this box.
+
+The assistant's first question is always about **confidentiality**: whether the material has personal data and how it should be handled. Only then does it open the sources.
+
+![The first question: confidentiality](../../images/opencode/06-confidencialidade.png){fig-alt="The assistant, in Portuguese, asks whether the materials hold confidential data and offers the cloud, reduced exposure and local modalities"}
+
+## After installation {#after}
+
+From here on, the assistant leads. Some things you can ask:
+
+- **"I want to start a project with these interviews."** It builds the template with you, with the coding rules of each field.
+- **"Code the first interview."** The AI model codes; you read and accept.
+- **"Check the quotations."** It verifies that every quoted excerpt really exists in its source.
+- **"I want to see the project."** It builds the **project view**, a page that opens in your browser. In the **Reading** tab each source appears with its annotated excerpts highlighted and the annotations beside them; in the **Navigate** tab you go from a reference to its annotations, from a relation to the chains that use it, from a topic to its concepts.
+
+![The Reading tab of the project view](../../images/opencode/07-leitura.png){fig-alt="Project view page: a source's text with highlighted excerpts and, beside it, the annotations with codes and chains"}
+
+**Research graphs.** Some projects offer access to a graph database (ArcadeDB, Neo4j) through a `.mcpb` file sent by the coordination. To use it, type `/synesis graph` and the file name. A Windows window asks for the user and password; the password is kept in Windows' password vault, never in a file or in the conversation. Then close OpenCode and open it again with the **Synesis** shortcut.
+
+## Updating {#updating}
+
+Run the installer again: it downloads the newest version and leaves your projects and your OpenCode settings alone. The assistant itself tells you when a new version exists.
+
+## macOS and Linux {#macos-and-linux}
+
+There is no installer yet. The manual steps:
+
+1. Install [OpenCode Desktop](https://opencode.ai/download).
+2. Install `uv` ([instructions](https://docs.astral.sh/uv/getting-started/installation/)).
+3. Download and unzip [**synesis-kit-opencode.zip**](https://github.com/synesis-lang/synesis-skill/releases/latest/download/synesis-kit-opencode.zip).
+4. Copy the kit's folders into OpenCode's settings folder, `~/.config/opencode/`:
+   - `skills/synesis` → `~/.config/opencode/skills/synesis`
+   - `opencode/agents/synesis.md` → `~/.config/opencode/agents/`
+   - `opencode/commands/synesis.md` → `~/.config/opencode/commands/`
+5. In a terminal, run `sh ~/.config/opencode/skills/synesis/scripts/install.sh` to install the Synesis tools.
+6. Open OpenCode, choose the model and type `/synesis`.
+
+## If something goes wrong {#problems}
+
+| What happens | What to do |
+|---|---|
+| Windows blocks the installer | Click **More info** and **Run anyway**. On an institutional computer, your IT team may need to allow it. |
+| The installer says the server did not answer | Check the address with whoever runs the server and run the installer again. |
+| `/synesis` is not in the list | Close OpenCode and open it with the **Synesis** shortcut. |
+| The model shows as "unavailable" | Pick another model in the picker (Step 2). |
+| Something else | Open an [issue on GitHub](https://github.com/synesis-lang/synesis-skill/issues) saying what you did and what appeared on screen. |
