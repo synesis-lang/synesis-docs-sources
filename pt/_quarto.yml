@@ -16,6 +16,7 @@ format:
     toc-depth: 3
     toc-location: right
     number-sections: true
+    include-after-body: ../analytics.html
     highlight-style: github
     syntax-definitions:
       - ../synesis.xml
@@ -28,6 +29,8 @@ lang: pt-BR
 website:
   title: "Synesis Language"
   favicon: ../images/mark.svg
+  page-footer:
+    center: "Contamos visitas sem cookies, com [GoatCounter](https://www.goatcounter.com/help/privacy)."
   navbar:
     logo: ../images/mark.svg
     logo-alt: "Synesis"
