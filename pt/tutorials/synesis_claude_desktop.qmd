@@ -7,8 +7,8 @@ number-sections: false
 Se esta é a sua primeira página sobre o Synesis, você está no lugar certo. Aqui você vai entender o que é o Synesis, instalar a Skill e fazer o seu primeiro projeto com a ajuda do Claude, sem programar.
 
 ::: {.callout-note}
-## Versão 0.4.0 · em testes com pesquisadores
-A Skill foi testada de ponta a ponta com projetos de prova e está sendo usada pelos primeiros pesquisadores. Novidades desta versão: projetos grandes, conferência em equipe e resultados pelas ferramentas do Synesis. O seu retorno ajuda a melhorá-la (veja [Se algo der errado](#se-algo-der-errado)).
+## Versão 0.6.3 · em testes com pesquisadores
+A Skill foi testada de ponta a ponta com projetos de prova e está sendo usada pelos primeiros pesquisadores. Esta versão instala o synesis 0.18.0 e o synesis-coder 0.17.0: os trechos são conferidos com a fonte durante a codificação. O seu retorno ajuda a melhorá-la (veja [Se algo der errado](#se-algo-der-errado)).
 :::
 
 ## O Synesis em um minuto {#o-synesis-em-um-minuto}
@@ -92,7 +92,7 @@ Tudo o que o Claude lê vai para a Anthropic. Se as suas fontes têm dados sigil
 
 ## Passo 1. Instalar a Skill (uma vez)
 
-1. Baixe o arquivo da Skill: [synesis-skill.zip](../../downloads/synesis-skill.zip) (versão 0.4.0).
+1. Baixe o arquivo da Skill: [synesis-skill.zip](../../downloads/synesis-skill.zip) (versão 0.6.3).
 2. No Claude Desktop, abra **Customize → Plugins** e use **Add** para enviar o arquivo.
 3. O Desktop avisa para instalar apenas plugins em que você confia. Este é o plugin do projeto Synesis.
 
