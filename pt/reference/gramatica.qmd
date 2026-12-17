@@ -244,10 +244,12 @@ Além dos nomes definidos pelo usuário (`FIELD_NAME`), as keywords de tipo pode
 ```lark
 value: STRING
      | NUMBER TEXT_LINE
+     | NUMBER COLON_TEXT
      | NUMBER
      | chain_expr
      | code_list
      | TEXT_LINE
+     | COLON_TEXT
 ```
 
 As prioridades dos tokens (`.2`, `.3`, `.4`) resolvem ambiguidades. A interpretação final do valor depende do **tipo declarado no template**: um `TEXT` com `->` continua sendo texto.
@@ -270,7 +272,7 @@ END ITEM
 
 ```lark
 continuation_block: _INDENT text_block _DEDENT
-text_block: TEXT_LINE (NEWLINE TEXT_LINE)* NEWLINE?
+text_block: (TEXT_LINE | COLON_TEXT) (NEWLINE (TEXT_LINE | COLON_TEXT))* NEWLINE?
 ```
 
 ```synesis
@@ -455,6 +457,7 @@ STRING: /"[^"]*"/
 NUMBER.4: /[0-9]+(\.[0-9]+)?/
 COMPARATOR: ">=" | "<=" | "=" | ">" | "<"
 TEXT_LINE.3: /[^\s\n\r:][^\n\r]*/
+COLON_TEXT.3: /:[^\n\r]*/
 ```
 
 | Token | Aceita | Prioridade |
@@ -463,8 +466,11 @@ TEXT_LINE.3: /[^\s\n\r:][^\n\r]*/
 | `NUMBER` | inteiro ou decimal | `.4` |
 | `COMPARATOR` | operadores de comparação | — |
 | `TEXT_LINE` | texto que não começa com espaço ou `:` | `.3` |
+| `COLON_TEXT` | texto de valor que começa com `:` (`12:30`, `: texto`) | `.3` |
 
 `TEXT_LINE` captura o que os tokens mais específicos não capturam. Permite símbolos científicos (`n=2383`, `p<0.05`).
+
+Um valor que começa com algarismo ou `:` mantém o texto exatamente como foi escrito: `2.000 entrevistados`, `0800-025-9666`, `01/02/2026` e `12:30 horas` chegam inalterados à saída compilada. Um número só é lido como número onde o tipo declarado do campo pede (`SCALE`, `ORDERED`).
 
 ### Tokens especiais
 
@@ -476,7 +482,7 @@ NEWLINE: /(\r?\n[ \t]*)+/
 %ignore COMMENT
 ```
 
-- **Comentários** (`#`) são ignorados pelo parser, salvo dentro de `GUIDELINES`.
+- **Comentários** (`#`) são ignorados pelo parser, salvo dentro de `GUIDELINES`. O `#` abre comentário só numa linha própria; no fim de uma linha de valor ele faz parte do valor.
 - **`NEWLINE`** captura a quebra de linha e o recuo seguinte, o que alimenta o `SynesisIndenter`.
 - **Espaços e tabs** fora desse contexto são ignorados.
 

@@ -329,7 +329,7 @@ END FIELD
 
 Every defined field must be listed in a `FIELDS` block ([E042](guia_erros.qmd#sec-e042)), and every listed field needs a `FIELD` ([E039](guia_erros.qmd#sec-e039)) with the same scope ([E006](guia_erros.qmd#sec-e006)).
 
-Comments start with `#`. **Inside** a `GUIDELINES` block `#` is not a comment: the line is part of the instruction sent to the AI.
+Comments start with `#`, on a line of its own. At the end of a value line, `#` is part of the value (`nota: texto # revisar` keeps ` # revisar`); in a CODE field it makes the name invalid ([E033](guia_erros.qmd#sec-e033)). **Inside** a `GUIDELINES` block `#` is not a comment: the line is part of the instruction sent to the AI.
 
 ---
 

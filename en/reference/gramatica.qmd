@@ -244,10 +244,12 @@ Besides user-defined names (`FIELD_NAME`), type keywords can name fields — hen
 ```lark
 value: STRING
      | NUMBER TEXT_LINE
+     | NUMBER COLON_TEXT
      | NUMBER
      | chain_expr
      | code_list
      | TEXT_LINE
+     | COLON_TEXT
 ```
 
 Token priorities (`.2`, `.3`, `.4`) resolve ambiguities. The final interpretation of a value depends on the **type declared in the template**: a `TEXT` containing `->` is still text.
@@ -270,7 +272,7 @@ END ITEM
 
 ```lark
 continuation_block: _INDENT text_block _DEDENT
-text_block: TEXT_LINE (NEWLINE TEXT_LINE)* NEWLINE?
+text_block: (TEXT_LINE | COLON_TEXT) (NEWLINE (TEXT_LINE | COLON_TEXT))* NEWLINE?
 ```
 
 ```synesis
@@ -455,6 +457,7 @@ STRING: /"[^"]*"/
 NUMBER.4: /[0-9]+(\.[0-9]+)?/
 COMPARATOR: ">=" | "<=" | "=" | ">" | "<"
 TEXT_LINE.3: /[^\s\n\r:][^\n\r]*/
+COLON_TEXT.3: /:[^\n\r]*/
 ```
 
 | Token | Accepts | Priority |
@@ -463,8 +466,11 @@ TEXT_LINE.3: /[^\s\n\r:][^\n\r]*/
 | `NUMBER` | integer or decimal | `.4` |
 | `COMPARATOR` | comparison operators | — |
 | `TEXT_LINE` | text not starting with a space or `:` | `.3` |
+| `COLON_TEXT` | value text that starts with `:` (`12:30`, `: text`) | `.3` |
 
 `TEXT_LINE` captures whatever more specific tokens do not. It allows scientific symbols (`n=2383`, `p<0.05`).
+
+A value that starts with a digit or a `:` keeps the text exactly as written: `2.000 entrevistados`, `0800-025-9666`, `01/02/2026` and `12:30 horas` reach the compiled output unchanged. A number is read as a number only where the field's declared type asks for one (`SCALE`, `ORDERED`).
 
 ### Special Tokens
 
@@ -476,7 +482,7 @@ NEWLINE: /(\r?\n[ \t]*)+/
 %ignore COMMENT
 ```
 
-- **Comments** (`#`) are ignored by the parser, except inside `GUIDELINES`.
+- **Comments** (`#`) are ignored by the parser, except inside `GUIDELINES`. A `#` opens a comment only on a line of its own; at the end of a value line it is part of the value.
 - **`NEWLINE`** captures the line break and the following indentation, which feeds the `SynesisIndenter`.
 - **Spaces and tabs** outside that context are ignored.
 

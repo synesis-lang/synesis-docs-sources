@@ -329,7 +329,7 @@ END FIELD
 
 Todo campo definido precisa estar listado em um bloco `FIELDS` ([E042](guia_erros.qmd#sec-e042)), e todo campo listado precisa de um `FIELD` ([E039](guia_erros.qmd#sec-e039)) com o mesmo escopo ([E006](guia_erros.qmd#sec-e006)).
 
-Comentários começam com `#`. **Dentro** de um bloco `GUIDELINES` o `#` não é comentário: a linha faz parte da instrução enviada à IA.
+Comentários começam com `#`, numa linha própria. No fim de uma linha de valor, o `#` faz parte do valor (`nota: texto # revisar` mantém ` # revisar`); num campo CODE ele torna o nome inválido ([E033](guia_erros.qmd#sec-e033)). **Dentro** de um bloco `GUIDELINES` o `#` não é comentário: a linha faz parte da instrução enviada à IA.
 
 ---
 
