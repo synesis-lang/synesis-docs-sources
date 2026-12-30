@@ -774,7 +774,7 @@ END SOURCE FIELDS
 }
 ```
 
-O sufixo só é válido em cláusula de **campo único**: `REQUIRED a, b ON BIBLIOGRAPHY` é erro de sintaxe. Esses campos não são cobrados no bloco SOURCE; se o valor faltar no `.bib`, o erro é [E079](guia_erros.qmd#sec-e079).
+O sufixo só é válido em cláusula de **campo único**: `REQUIRED a, b ON BIBLIOGRAPHY` é erro de sintaxe. Esses campos não se escrevem no bloco SOURCE: uma linha para eles ali é o erro [E300](guia_erros.qmd#sec-e300), mesmo com o valor igual ao do `.bib`. Se o valor faltar no `.bib`, o erro é [E079](guia_erros.qmd#sec-e079).
 
 ### Compilação isolada
 
@@ -888,6 +888,7 @@ regiao = "Nordeste"
 - O sufixo só vale em cláusula de **campo único**.
 - No JSON compilado, os valores ficam na seção `dataset`, indexados pelo bibref.
 - Um campo `REQUIRED … ON DATASET` sem valor no registro produz [E085](guia_erros.qmd#sec-e085).
+- O campo não se escreve no bloco SOURCE: uma linha para ele ali produz [E300](guia_erros.qmd#sec-e300). Para mudar o valor, edite o registro.
 
 ### Contexto para a codificação: `CONTEXT FROM DATASET`
 

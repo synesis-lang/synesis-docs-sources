@@ -6,7 +6,7 @@ toc-depth: 2
 
 ::: {.callout-note}
 ## Which version this page refers to
-The codes, examples and messages below were verified with **synesis 0.16.0**. Each example was compiled, and the message shown is the one the compiler produced.
+The codes, examples and messages below were verified with **synesis 0.16.0**; [E300](#sec-e300), with **synesis 0.19.0**. Each example was compiled, and the message shown is the one the compiler produced.
 :::
 
 # How to use this guide {#sec-como-usar}
@@ -1928,6 +1928,60 @@ annotations.syn:1:1  [ERROR]  Field `region` (ON DATASET "interview.region") mis
 ```
 
 **How to fix:** Complete the record, or make the field `OPTIONAL`.
+
+## E300 — External value written in the `SOURCE` {#sec-e300}
+
+**Severity:** error · **Class:** `ExternalFieldWritten`
+
+A field declared `ON BIBLIOGRAPHY` or `ON DATASET` was written in a `SOURCE` block. The value of these fields comes only from the `.bib` entry or the TOML record. The line is refused even when it repeats the outside value.
+
+```synesis
+# template.synt
+SOURCE FIELDS
+    REQUIRED year ON BIBLIOGRAPHY
+END SOURCE FIELDS
+
+ITEM FIELDS
+    REQUIRED quote
+END ITEM FIELDS
+```
+
+```bibtex
+% references.bib
+@book{silva2024,
+    author = {Silva, Ana},
+    title = {Notes},
+    year = {1952}
+}
+```
+
+```synesis
+# annotations.syn
+SOURCE @silva2024
+    year: 1999
+END SOURCE
+
+ITEM @silva2024
+    quote: We wait for the rain.
+END ITEM
+```
+
+```text
+annotations.syn:2:5  [ERROR]  Field `year` (ON BIBLIOGRAPHY) is written in the SOURCE block of `@silva2024` — remove the line; to change the value, edit the `.bib` entry
+```
+
+With `ON DATASET`, the message points to the record:
+
+```text
+annotations.syn:2:5  [ERROR]  Field `region` (ON DATASET "interview.region") is written in the SOURCE block of `@silva2024` — remove the line; to change the value, edit the record
+```
+
+**How to fix:** Delete the line. If the written value was the right one, correct it in the `.bib` entry or the record; if a `REQUIRED` value is missing there, [E079](#sec-e079) or [E085](#sec-e085) appears as well.
+
+::: {.callout-note}
+## Changed in synesis 0.19.0
+Up to version 0.18.0, a value written in the `SOURCE` was accepted without a warning and could replace the outside one in the compiled result. A project with such lines stops compiling from 0.19.0 on, until they are deleted.
+:::
 
 # `QUESTIONS` and `EXPORT` blocks {#sec-blocos-projeto}
 
@@ -3987,6 +4041,7 @@ The most common causes:
 | [E163](#sec-e163) | Fields from two bundles | error local to the `EXPORT` block (warning at compile time) |
 | [E164](#sec-e164) | Field not supported yet | error local to the `EXPORT` block (warning at compile time) |
 | [E165](#sec-e165) | Invalid `MAP` target | error local to the `EXPORT` block (warning at compile time) |
+| [E300](#sec-e300) | External value written in the `SOURCE` | error |
 | [W031](#sec-w031) | Code repeated in the same occurrence | warning |
 | [W067](#sec-w067) | `modified` earlier than `created` | warning |
 | [W071](#sec-w071) | Identical definitions | warning |
