@@ -6,7 +6,7 @@ toc-depth: 2
 
 ::: {.callout-note}
 ## A que versão esta página se refere
-Os códigos, exemplos e mensagens abaixo foram verificados com o **synesis 0.16.0**. Cada exemplo foi compilado, e a mensagem mostrada é a que o compilador produziu. Versões anteriores desta página usavam outra numeração.
+Os códigos, exemplos e mensagens abaixo foram verificados com o **synesis 0.16.0**; o [E300](#sec-e300), com o **synesis 0.19.0**. Cada exemplo foi compilado, e a mensagem mostrada é a que o compilador produziu. Versões anteriores desta página usavam outra numeração.
 :::
 
 # Como usar este guia {#sec-como-usar}
@@ -1928,6 +1928,60 @@ annotations.syn:1:1  [ERROR]  Field `region` (ON DATASET "interview.region") mis
 ```
 
 **Como corrigir:** Complete o registro, ou torne o campo `OPTIONAL`.
+
+## E300 — Valor externo escrito na `SOURCE` {#sec-e300}
+
+**Severidade:** erro · **Classe:** `ExternalFieldWritten`
+
+Um campo declarado `ON BIBLIOGRAPHY` ou `ON DATASET` foi escrito num bloco `SOURCE`. O valor desses campos vem só da entrada `.bib` ou do registro TOML. A linha é recusada mesmo quando repete o valor de fora.
+
+```synesis
+# template.synt
+SOURCE FIELDS
+    REQUIRED year ON BIBLIOGRAPHY
+END SOURCE FIELDS
+
+ITEM FIELDS
+    REQUIRED quote
+END ITEM FIELDS
+```
+
+```bibtex
+% references.bib
+@book{silva2024,
+    author = {Silva, Ana},
+    title = {Notes},
+    year = {1952}
+}
+```
+
+```synesis
+# annotations.syn
+SOURCE @silva2024
+    year: 1999
+END SOURCE
+
+ITEM @silva2024
+    quote: We wait for the rain.
+END ITEM
+```
+
+```text
+annotations.syn:2:5  [ERROR]  Field `year` (ON BIBLIOGRAPHY) is written in the SOURCE block of `@silva2024` — remove the line; to change the value, edit the `.bib` entry
+```
+
+Com `ON DATASET`, a mensagem aponta para o registro:
+
+```text
+annotations.syn:2:5  [ERROR]  Field `region` (ON DATASET "interview.region") is written in the SOURCE block of `@silva2024` — remove the line; to change the value, edit the record
+```
+
+**Como corrigir:** Apague a linha. Se o valor escrito era o certo, corrija-o na entrada `.bib` ou no registro; se um valor `REQUIRED` faltar lá, aparece também o [E079](#sec-e079) ou o [E085](#sec-e085).
+
+::: {.callout-note}
+## Mudança no synesis 0.19.0
+Até a versão 0.18.0, o valor escrito na `SOURCE` era aceito sem aviso e podia substituir o de fora no resultado compilado. Um projeto que tenha essas linhas deixa de compilar a partir da 0.19.0, até que elas sejam apagadas.
+:::
 
 # Blocos `QUESTIONS` e `EXPORT` {#sec-blocos-projeto}
 
@@ -3987,6 +4041,7 @@ As causas mais comuns:
 | [E163](#sec-e163) | Campos de dois bundles | erro local ao bloco `EXPORT` (aviso na compilação) |
 | [E164](#sec-e164) | Campo ainda não suportado | erro local ao bloco `EXPORT` (aviso na compilação) |
 | [E165](#sec-e165) | Alvo de `MAP` inválido | erro local ao bloco `EXPORT` (aviso na compilação) |
+| [E300](#sec-e300) | Valor externo escrito na `SOURCE` | erro |
 | [W031](#sec-w031) | Código repetido na mesma ocorrência | aviso |
 | [W067](#sec-w067) | `modified` anterior a `created` | aviso |
 | [W071](#sec-w071) | Definições idênticas | aviso |

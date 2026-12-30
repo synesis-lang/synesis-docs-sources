@@ -774,7 +774,7 @@ END SOURCE FIELDS
 }
 ```
 
-The suffix is only valid in a **single-field** clause: `REQUIRED a, b ON BIBLIOGRAPHY` is a syntax error. These fields are not required in the SOURCE block; if the value is missing in the `.bib`, the error is [E079](guia_erros.qmd#sec-e079).
+The suffix is only valid in a **single-field** clause: `REQUIRED a, b ON BIBLIOGRAPHY` is a syntax error. These fields are not written in the SOURCE block: a line for them there is error [E300](guia_erros.qmd#sec-e300), even with the same value as the `.bib`. If the value is missing in the `.bib`, the error is [E079](guia_erros.qmd#sec-e079).
 
 ### Isolated Compilation
 
@@ -888,6 +888,7 @@ region = "Northeast"
 - The suffix is only valid in a **single-field** clause.
 - In the compiled JSON the values sit in the `dataset` section, indexed by bibref.
 - A `REQUIRED … ON DATASET` field without a value in the record produces [E085](guia_erros.qmd#sec-e085).
+- The field is not written in the SOURCE block: a line for it there produces [E300](guia_erros.qmd#sec-e300). To change the value, edit the record.
 
 ### Context for Coding: `CONTEXT FROM DATASET`
 

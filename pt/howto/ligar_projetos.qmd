@@ -298,6 +298,7 @@ Normalizar fundiria entidades que a fonte pode considerar distintas. O compilado
 | [E081](../reference/guia_erros.qmd#sec-e081) | dois projetos declaram `IDENTIFIES` do mesmo rótulo | só um é dono; os outros usam `REFERS TO` |
 | [E082](../reference/guia_erros.qmd#sec-e082) | campos da mesma entidade com `TYPE` diferentes | use o mesmo tipo |
 | [E079](../reference/guia_erros.qmd#sec-e079) | campo `ON BIBLIOGRAPHY` ausente na entrada `.bib` | acrescente-o à entrada |
+| [E300](../reference/guia_erros.qmd#sec-e300) | campo `ON BIBLIOGRAPHY` ou `ON DATASET` escrito no bloco SOURCE | apague a linha; o valor vem do `.bib` ou do registro |
 
 ---
 

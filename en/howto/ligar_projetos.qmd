@@ -298,6 +298,7 @@ Normalizing would merge entities the source may consider distinct. The compiler 
 | [E081](../reference/guia_erros.qmd#sec-e081) | two projects declare `IDENTIFIES` for the same label | only one owns it; the others use `REFERS TO` |
 | [E082](../reference/guia_erros.qmd#sec-e082) | fields of the same entity with different `TYPE` | use the same type |
 | [E079](../reference/guia_erros.qmd#sec-e079) | `ON BIBLIOGRAPHY` field missing in the `.bib` entry | add it to the entry |
+| [E300](../reference/guia_erros.qmd#sec-e300) | `ON BIBLIOGRAPHY` or `ON DATASET` field written in the SOURCE block | delete the line; the value comes from the `.bib` or the record |
 
 ---
 
